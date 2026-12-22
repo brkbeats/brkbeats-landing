@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Overlook manual, Part 4: The Digitakt – Brkbeats</title>
+<meta name="description" content="Overlook with the original Elektron Digitakt, over USB: what&#x27;s in each project, copying a pattern between projects, songs, keeping the project slots in order, backing up a project and putting it back, Sounds, the +Drive&#x27;s files, and sending to the Digitakt." />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Brkbeats" />
+<meta property="og:title" content="Overlook manual, Part 4: The Digitakt" />
+<meta property="og:description" content="Overlook with the original Elektron Digitakt, over USB: what&#x27;s in each project, copying a pattern between projects, songs, keeping the project slots in order, backing up a project and putting it back, Sounds, the +Drive&#x27;s files, and sending to the Digitakt." />
+<meta property="og:url" content="https://www.brkbeats.dev/overlook-manual-digitakt.html" />
+<meta property="og:image" content="https://www.brkbeats.dev/assets/og/overlook.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=Space+Mono&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/style.css?v=6" />
+<style>
+.manual { max-width: 760px; margin: 0 auto; padding: 40px 24px 80px; }
+.manual h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 4vw, 42px); line-height: 1.15;
+  letter-spacing: -0.02em; margin: 24px 0 14px; }
+.manual h2 { font-family: 'Space Grotesk', sans-serif; font-size: 26px; line-height: 1.25; margin: 72px 0 16px;
+  padding-top: 32px; border-top: 1px solid var(--border); }
+.manual h3 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; color: var(--accent); margin: 36px 0 10px; }
+.manual p, .manual li { color: #cfcfcf; font-size: 16px; line-height: 1.7; }
+.manual p { margin: 0 0 14px; }
+.manual strong { color: var(--text); }
+.manual a { color: var(--accent); }
+.manual ol, .manual ul { padding-left: 26px; margin: 0 0 16px; }
+.manual li { margin: 8px 0; }
+.manual li > p { margin: 8px 0; }
+.manual code { font-family: var(--mono); font-size: 13.5px; background: var(--card); padding: 1px 5px; border-radius: 4px; }
+.manual pre { background: var(--card); padding: 12px 16px; border-radius: 8px; overflow-x: auto; }
+.manual pre code { background: none; padding: 0; }
+.manual img { display: block; max-width: 100%; height: auto; margin: 14px 0 18px; border-radius: 8px;
+  border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.5); }
+.manual table { border-collapse: collapse; margin: 14px 0 20px; width: 100%; font-size: 15px; }
+.manual th, .manual td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top;
+  color: #cfcfcf; }
+.manual th { background: var(--card); color: var(--text); font-family: 'Space Grotesk', sans-serif; font-weight: 600; }
+.manual blockquote { margin: 18px 0; padding: 10px 18px; border-left: 3px solid var(--accent); background: var(--surface);
+  border-radius: 0 8px 8px 0; }
+.manual blockquote p { margin: 6px 0; }
+.manual hr { display: none; }
+.draft-note { border: 1px solid var(--accent-dim); background: rgba(255,140,0,0.06); border-radius: 10px;
+  padding: 16px 20px; margin: 8px 0 28px; }
+.draft-note p { margin: 0 0 8px; color: var(--text); }
+.draft-note p:last-child { margin-bottom: 0; }
+.manual .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent); margin: 0; }
+.manual h1.part { margin: 96px 0 10px; padding-top: 36px; border-top: 2px solid var(--accent-dim); }
+.manual h1.part + p { color: var(--muted); }
+.toc { border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; margin: 8px 0 28px; background: var(--surface); }
+.toc h2 { margin: 0 0 10px; padding: 0; border: none; font-size: 18px; }
+.toc p { margin: 14px 0 4px; color: var(--text); font-family: 'Space Grotesk', sans-serif; font-weight: 600; }
+.toc ul { list-style: none; padding-left: 0; margin: 0; columns: 2; column-gap: 28px; }
+.toc li { margin: 3px 0; font-size: 15px; line-height: 1.45; break-inside: avoid; }
+.toc a { text-decoration: none; }
+.manual h1, .manual h2, .manual h3 { scroll-margin-top: 80px; }
+.manual h1.part-title { margin: 14px 0 14px; }
+.manual .eyebrow a { color: var(--accent); text-decoration: none; }
+.toc.part-toc ul { columns: 1; }
+.pager { display: flex; justify-content: space-between; gap: 16px; margin: 72px 0 0; padding-top: 24px;
+  border-top: 1px solid var(--border); font-family: 'Space Grotesk', sans-serif; font-size: 15px; }
+.pager a { text-decoration: none; }
+.pager .next { text-align: right; margin-left: auto; }
+.pager .home { text-align: center; }
+.about-overlook { margin: 40px 0 0; padding: 16px 20px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface); }
+.about-overlook p { margin: 0; font-size: 15px; }
+@media (max-width: 600px) { .toc ul { columns: 1; } }
+@media (max-width: 600px) { .manual { padding: 24px 16px 60px; } .manual table { font-size: 14px; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+<a class="nav-logo" href="/">BRKBEATS</a>
+<div class="nav-links">
+<a class="nav-link" href="/#products">All Products</a>
+</div>
+<a class="nav-buy" href="overlook.html">Overlook</a>
+</nav>
+
+<main class="manual">
+<p class="eyebrow"><a href="overlook-manual.html">Overlook manual</a> · draft, for Overlook 0.9.5</p>
+<h1 class="part-title" id="part-4">Part 4: The Digitakt</h1>
+<p>Overlook looks after the original Digitakt's projects, Sounds and +Drive, over USB, while the Digitakt keeps running: there's no disk mode. If you have a Digitakt and no Tonverk, start here. <a href="overlook-manual-basics.html#ch-3">Chapter 3</a> shows the window, and <a href="overlook-manual-reference.html">the Reference</a> has the keys.</p>
+<div class="toc part-toc" role="navigation" aria-label="In this part"><h2>In this part</h2><ul><li><a href="overlook-manual-digitakt.html#ch-26">26. Your Digitakt in Overlook</a></li><li><a href="overlook-manual-digitakt.html#ch-27">27. Copying a pattern from one Digitakt project to another</a></li><li><a href="overlook-manual-digitakt.html#ch-28">28. Songs</a></li><li><a href="overlook-manual-digitakt.html#ch-29">29. Keeping the project slots in order</a></li><li><a href="overlook-manual-digitakt.html#ch-30">30. Backing up a Digitakt project, and putting it back</a></li><li><a href="overlook-manual-digitakt.html#ch-31">31. Sounds between the +Drive's library and a project's pool</a></li><li><a href="overlook-manual-digitakt.html#ch-32">32. The +Drive's files: what uses what, putting samples on, taking them off</a></li><li><a href="overlook-manual-digitakt.html#ch-33">33. Sending to the Digitakt</a></li></ul></div><h2 id="ch-26">26. Your Digitakt in Overlook</h2>
+<p><strong>What you'll end up with:</strong> your Digitakt's projects in Overlook, with what's in each one.</p>
+<p><strong>What you need:</strong> an original Digitakt with OS 1.50 or later, and a USB cable. The Digitakt II isn't supported. Quit Elektron Transfer if it's open, so the two apps don't talk to the Digitakt at once.</p>
+<h3>Steps</h3>
+<ol><li><p>Connect the Digitakt to this computer with the USB cable, and switch it on.</p></li><li><p>In the Start window, under <strong>Look after the card</strong>, click <strong>Projects</strong> on the <strong>Digitakt</strong> row. With Overlook already open, choose <strong>View › Digitakt</strong> (⌘7, or Ctrl+7 on Windows).</p>
+<p><strong>You should see:</strong> on the left, <strong>Projects on the</strong>, with <strong>Digitakt</strong> picked in its menu, and every project by name and slot (<em>LIVE SET</em>, <em>slot 12</em>). In the toolbar, <strong>Projects</strong> and <strong>Files</strong> switch between the Digitakt's projects and the files on its +Drive.</p></li><li><p>Click a project.</p>
+<p><strong>You should see:</strong> its 128 pattern slots, <strong>A01</strong> to <strong>H16</strong>, under <strong>Copy from</strong>, the ones that hold a pattern lit. In the inspector, the project: its slot, its patterns, its tempo, its samples (<em>6 of 127 slots, 9.8 MB of 64.0 MB</em>), its songs and its Sounds.</p></li><li><p>Click a pattern.</p>
+<p><strong>You should see:</strong> in the inspector, its length, its tempo, and each track's machine and sample.</p></li></ol>
+<p>Looking writes nothing to the Digitakt.</p>
+<h3>If it doesn't look like that</h3>
+<ul><li><p><strong><em>The Digitakt isn't connected</em>.</strong> Check the cable and that the Digitakt is switched on. Quit Elektron Transfer if it's open. Then choose <strong>View › Digitakt</strong> again.</p></li><li><p><strong>A project <em>was saved by an older Digitakt OS</em>.</strong> Load it on the Digitakt and save it once. From then on Overlook can read it.</p></li></ul>
+<h3>Three things that work differently on the Digitakt</h3>
+<p><strong>Its projects are in slots.</strong> The Digitakt keeps 128 projects on its <strong>+Drive</strong>, its built-in storage, in slots 1 to 128. Overlook lists them by name and slot. Anything new it puts on the Digitakt (a copied pattern, a new or restored project) goes only into an empty slot.</p>
+<p><strong>A project carries its own samples and Sounds.</strong> Each project has up to 127 samples loaded with it, and a <strong>Sound pool</strong> of up to 128 Sounds that its patterns can switch between with Sound locks. The +Drive also has a <strong>Sound library</strong>, banks A to H, that every project can load from.</p>
+<p><strong>The project you've loaded is a working copy.</strong> The Digitakt plays a copy of the project in its memory, and writes it back to its slot only when you save. That decides the one rule below.</p>
+<blockquote><p><strong>When Overlook changes the project that's loaded on the Digitakt.</strong> Save it on the Digitakt first. After Overlook has changed it, load it again on the Digitakt before you save there. A save on the box in between writes its older copy over Overlook's change. Overlook doesn't know which project is loaded, so every question before a change reminds you. It also tells you afterwards if a save on the box has undone a copy (<a href="#ch-27">chapter 27</a>).</p></blockquote>
+<p><strong>Next:</strong> copy a pattern from one project to another (<a href="#ch-27">chapter 27</a>).</p>
+<hr>
+<h2 id="ch-27">27. Copying a pattern from one Digitakt project to another</h2>
+<p><strong>What you'll end up with:</strong> a pattern from one project in an empty slot of another, with its samples, and the Sounds its Sound locks pick. On the Digitakt itself, a pattern can only be copied inside the project that's loaded.</p>
+<p><strong>What you need:</strong> <a href="#ch-26">chapter 26</a>, and two projects on the Digitakt. To build a new set from your patterns, start with an empty project: <strong>New project…</strong> (<a href="#ch-29">chapter 29</a>).</p>
+<h3>Steps</h3>
+<p><strong>On the Digitakt:</strong></p>
+<ol><li><p>If the project you're copying into is the one loaded, save it: press <strong>[FUNC] + [SETTINGS]</strong>, select its slot and press <strong>[YES]</strong>.</p></li></ol>
+<p><strong>In Overlook:</strong></p>
+<ol start="2"><li><p>In the list on the left, click the project to copy from.</p></li><li><p>Under <strong>Copy from</strong>, click the pattern.</p></li><li><p>Under <strong>Into</strong>, pick the project to copy it into.</p>
+<p><strong>You should see:</strong> <em>Now pick an empty slot in Into: it takes A01 whole, with its kit and samples.</em></p></li><li><p>Click an empty slot in <strong>Into</strong>.</p>
+<p><strong>You should see:</strong> under the grids, what will happen before anything is written: <em>Pattern A01 from BEATS → pattern B01 in LIVE SET</em>, what comes along (its kit and its samples, and how many of them are new to LIVE SET), and that LIVE SET is backed up to this computer first.</p></li><li><p>Click <strong>Copy pattern</strong>, then <strong>Copy</strong> in the question.</p>
+<p><strong>You should see:</strong> <em>Pattern A01 copied into LIVE SET pattern B01, and checked on the Digitakt.</em></p></li></ol>
+<p><strong>On the Digitakt:</strong></p>
+<ol start="7"><li><p>Press <strong>[SETTINGS]</strong>, open <strong>PROJECT</strong>, select <strong>LOAD PROJECT</strong> and load the project you copied into. Do this even if it's already the loaded one.</p></li><li><p>Press <strong>[BANK]</strong>, then the trig key for the pattern's bank (<strong>[TRIG 9]</strong> is bank A, <strong>[TRIG 10]</strong> bank B, and so on to <strong>[TRIG 16]</strong> for bank H), then the trig key for its number (<strong>[TRIG 1]</strong> for B01). Press <strong>[PLAY]</strong>.</p>
+<p><strong>You should hear:</strong> the pattern, with its own sounds.</p></li></ol>
+<p>The copy is the whole pattern: every track's trigs, locks and settings. Songs go across on their own (<a href="#ch-28">chapter 28</a>).</p>
+<h3>If it doesn't look like that</h3>
+<ul><li><p><strong><em>B01 holds a pattern</em>.</strong> A copy only goes into an empty slot, so nothing is ever written over. Pick an empty one.</p></li><li><p><strong><em>The pattern plays 9 samples the destination hasn't got, and it has 4 free sample slots of 127</em>,</strong> or it's <strong><em>over the Digitakt's 64 MB for a project</em>.</strong> The project you're copying into is full. Copy into another one, or start one with <strong>New project…</strong> (<a href="#ch-29">chapter 29</a>).</p></li><li><p><strong><em>The pattern's Sound locks pick 3 Sounds from its pool, and the destination's pool has room for 1</em>.</strong> Make room in that project's pool on the Digitakt, or copy into another project.</p></li><li><p><strong>A note above a project's patterns says a slot you copied into <em>is empty again</em>.</strong> The Digitakt saved the project after the copy, from the older copy it had loaded. Copy the pattern again, then load the project on the Digitakt before you save there.</p></li></ul>
+<p>Before every change, Overlook backs the project up to <strong>Documents › Overlook › Digitakt Backups</strong>. <strong>Restore backup…</strong> (<a href="#ch-30">chapter 30</a>) puts any of them back.</p>
+<p><strong>Next:</strong> turn the copied patterns into a song (<a href="#ch-28">chapter 28</a>).</p>
+<hr>
+<h2 id="ch-28">28. Songs</h2>
+<p><strong>What you'll end up with:</strong> a song that plays a project's patterns in order, each as many times as you choose; or a song copied into another project with the patterns it plays.</p>
+<p><strong>What you need:</strong> <a href="#ch-26">chapter 26</a>, and a project with patterns. If that project is loaded on the Digitakt, save it there first.</p>
+<h3>A song from a project's patterns</h3>
+<ol><li><p>In the list on the left, click the project.</p></li><li><p>In the inspector, click <strong>New song…</strong>.</p>
+<p><strong>You should see:</strong> a field for each pattern the project has, each set to <strong>1</strong>, and <strong>Song name</strong>.</p></li><li><p>Type how many times each pattern plays. <strong>0</strong> leaves a pattern out.</p></li><li><p>Type a name under <strong>Song name</strong>, and click <strong>Make song</strong>.</p>
+<p><strong>You should see:</strong> <em>Made song 1 VERSE RUN in LIVE SET, 5 rows, and checked it on the Digitakt.</em></p></li><li><p>On the Digitakt, load the project (load it again if it was loaded).</p></li><li><p>Press <strong>[SONG MODE]</strong>, then <strong>[YES]</strong>. Press <strong>[SONG MODE] + [DOWN]</strong>, select the song and press <strong>[YES]</strong>. Press <strong>[PLAY]</strong>.</p>
+<p><strong>You should hear:</strong> the patterns in order, each as many times as you typed.</p></li></ol>
+<p>Each row takes its pattern's tempo, length, swing and mutes, the same as a row added on the Digitakt. To change the order, edit the song on the Digitakt: <strong>[SONG MODE] + [RIGHT]</strong>.</p>
+<h3>Copying a song to another project</h3>
+<ol><li><p>In the list on the left, click the project that has the song.</p></li><li><p>Under <strong>Into</strong>, pick the project to copy it into.</p></li><li><p>In the inspector, under the project's songs, click <strong>Copy into LIVE SET…</strong> beside the song.</p>
+<p><strong>You should see:</strong> which song it becomes, and where each of its patterns goes, each into an empty pattern slot (<em>A01 → B01</em>), with the samples that come along.</p></li><li><p>Click <strong>Copy</strong>.</p>
+<p><strong>You should see:</strong> <em>Song 1 copied into LIVE SET as song 2, with A01 as B01…, and checked on the Digitakt.</em></p></li><li><p>On the Digitakt, load the project you copied into, and play the song (step 6 above).</p></li></ol>
+<h3>If it doesn't look like that</h3>
+<ul><li><p><strong><em>Every one of the destination's 16 songs has rows</em>.</strong> A project holds 16 songs. Clear one on the Digitakt first.</p></li><li><p><strong><em>The song plays 6 patterns and the destination has 4 empty</em>.</strong> Copy into a project with more empty pattern slots.</p></li></ul>
+<p><strong>Next:</strong> keep the project slots in order (<a href="#ch-29">chapter 29</a>).</p>
+<hr>
+<h2 id="ch-29">29. Keeping the project slots in order</h2>
+<p><strong>What you'll end up with:</strong> the Digitakt's 128 slots the way you want them: new empty projects, the names you want, copies to try things in, and a set's projects next to each other.</p>
+<p><strong>What you need:</strong> <a href="#ch-26">chapter 26</a>. Each of these starts the same way: click a project in the list on the left, and use its button in the inspector. Overlook backs up any project it changes or clears, and checks each change on the Digitakt.</p>
+<h3>A new, empty project</h3>
+<ol><li><p>Click any project, then <strong>New project…</strong>.</p></li><li><p>Type a name under <strong>Named</strong>, pick an empty slot under <strong>In slot</strong>, and click <strong>Make project</strong>.</p>
+<p><strong>You should see:</strong> <em>Made LIVE SET in slot 40 on the Digitakt, and checked it.</em> It's picked under <strong>Into</strong>, ready for copies (<a href="#ch-27">chapter 27</a>).</p></li></ol>
+<p>It's an empty project, the same as one the Digitakt makes: no patterns yet, and each pattern at its own tempo.</p>
+<h3>A new name</h3>
+<ol><li><p>Click the project, then <strong>Rename…</strong>.</p></li><li><p>Type the new name (up to 15 characters), and click <strong>Rename</strong>.</p></li></ol>
+<p>If it's the project loaded on the Digitakt, save it there first, and load it again after. A save before that puts the old name back.</p>
+<h3>A copy, to try things in</h3>
+<ol><li><p>Click the project, then <strong>Duplicate…</strong>.</p></li><li><p>Type a name for the copy, pick an empty slot under <strong>Into</strong>, and click <strong>Duplicate</strong>.</p></li></ol>
+<p>Both projects play the same samples on the +Drive. If it's the project loaded on the Digitakt, save it there first, so the copy has your latest changes.</p>
+<h3>Moving a project to another slot</h3>
+<ol><li><p>On the Digitakt, if the project is the one loaded, load another one.</p></li><li><p>In Overlook, click the project, then <strong>Move to slot…</strong>.</p></li><li><p>Pick an empty slot under <strong>To</strong>, and click <strong>Move</strong>.</p></li></ol>
+<p>Its old slot is empty after.</p>
+<h3>Clearing a slot</h3>
+<ol><li><p>On the Digitakt, if the project is the one loaded, load another one.</p></li><li><p>In Overlook, click the project, then <strong>Clear slot…</strong>, and <strong>Clear slot</strong> in the question.</p></li></ol>
+<p><strong>You should see:</strong> <em>Cleared slot 40 (LIVE SET) on the Digitakt</em>, and the name of its backup. Its samples stay on the +Drive. <strong>Restore backup…</strong> (<a href="#ch-30">chapter 30</a>) puts the project back into an empty slot.</p>
+<h3>If it doesn't look like that</h3>
+<ul><li><p><strong>Rename…, Move to slot… or Clear slot… is greyed out, or a copy says <em>write protected on the Digitakt</em>.</strong> The project has the Digitakt's padlock (Overlook shows it after the name), and Overlook leaves it as it is. To take the padlock off, on the Digitakt: <strong>[SETTINGS]</strong>, <strong>PROJECT</strong>, <strong>MANAGE PROJECTS</strong>, select the project, press <strong>[RIGHT]</strong>, select <strong>TOGGLE</strong> and press <strong>[YES]</strong>.</p></li><li><p><strong><em>Every project slot on the Digitakt is in use</em>.</strong> Clear one first.</p></li></ul>
+<p><strong>Next:</strong> back up a project (<a href="#ch-30">chapter 30</a>).</p>
+<hr>
+<h2 id="ch-30">30. Backing up a Digitakt project, and putting it back</h2>
+<p><strong>What you'll end up with:</strong> one file on this computer holding a project and every sample of its own, laid out the way Elektron Transfer lays out its backups, so either app can put it back.</p>
+<p><strong>What you need:</strong> <a href="#ch-26">chapter 26</a>. A backup only reads the Digitakt, so the loaded project is fine. Save it on the Digitakt first, so the backup has your latest changes.</p>
+<h3>Steps</h3>
+<ol><li><p>In the list on the left, click the project.</p></li><li><p>In the inspector, click <strong>Back up with samples…</strong>.</p></li><li><p>Pick the folder for the backup, and click <strong>Open</strong> (on Windows, <strong>Select Folder</strong>).</p>
+<p><strong>You should see:</strong> <em>Backed up LIVE SET (slot 12) with 9 samples of its own</em>, its size, and the file's name, as <em>012 LIVE SET.dtprj</em>. Factory samples are listed, not copied: every Digitakt has them.</p></li></ol>
+<h3>Putting a backup back</h3>
+<ol><li><p>Click any project, then <strong>Restore backup…</strong>, in the inspector.</p></li><li><p>Pick the backup and click <strong>Open</strong>. A <em>.dtprj</em> from Elektron Transfer opens too.</p>
+<p><strong>You should see:</strong> which of its samples are on the +Drive already and which go back on, and an empty slot under <strong>Into</strong>.</p></li><li><p>Pick the slot under <strong>Into</strong>, and click <strong>Restore</strong>.</p>
+<p><strong>You should see:</strong> <em>Restored LIVE SET into slot 41 on the Digitakt, and checked it, with 3 samples put back on the +Drive.</em></p></li></ol>
+<p>A restore only goes into an empty slot, and nothing on the Digitakt is written over. The backups Overlook makes by itself, before each change, are in <strong>Documents › Overlook › Digitakt Backups</strong>, and they restore the same way.</p>
+<p><strong>Next:</strong> Sounds between the +Drive and a project (<a href="#ch-31">chapter 31</a>).</p>
+<hr>
+<h2 id="ch-31">31. Sounds between the +Drive's library and a project's pool</h2>
+<p><strong>What you'll end up with:</strong> Sounds from the +Drive's library in a project's pool, ready for its Sound locks; or a project's pool Sounds in the library, for every project to load.</p>
+<p><strong>What you need:</strong> <a href="#ch-26">chapter 26</a>. If the project is loaded on the Digitakt, save it there first, and load it again after.</p>
+<h3>From the library into a project's pool</h3>
+<ol><li><p>In the list on the left, click the project.</p>
+<p><strong>You should see:</strong> in the inspector, <strong>Sound pool</strong> and how many of its 128 places are used, with the Sounds in it.</p></li><li><p>Click <strong>Add from the +Drive…</strong>.</p>
+<p><strong>You should see:</strong> every Sound in the library, by bank and place (<em>B:002 MOVEMENT</em>), with its machine.</p></li><li><p>Tick the Sounds you want, and click <strong>Add to the pool</strong>.</p>
+<p><strong>You should see:</strong> <em>2 Sounds added to LIVE SET's pool (005 MOVEMENT, 006 SINEKIK)</em>, and whether their samples were added to the project. A Sound that's in the pool already is left out, the same way the Digitakt leaves it out.</p></li><li><p>On the Digitakt, load the project. To hear a Sound: <strong>[FUNC] + [SONG MODE]</strong>, select <strong>MANAGE SOUNDS</strong> and press <strong>[YES]</strong>. Press <strong>[LEFT]</strong>, select <strong>VIEW POOL</strong> and press <strong>[YES]</strong>. Then select the Sound and press <strong>[FUNC] + [YES]</strong>.</p></li></ol>
+<h3>From a project's pool into the library</h3>
+<ol><li><p>Click the project.</p></li><li><p>Under <strong>Sound pool</strong>, tick the Sounds.</p></li><li><p>Click <strong>Copy to the +Drive…</strong>.</p></li><li><p>Under <strong>Into</strong>, pick <strong>+DRIVE</strong> for the first free places from bank A, or a <strong>+BANK</strong> for one bank, and click <strong>Copy</strong>.</p>
+<p><strong>You should see:</strong> <em>2 Sounds copied to the +Drive: F:001 OBEN, F:002 SNARE JAY. Checked on the Digitakt.</em> Nothing in the library is written over.</p></li></ol>
+<h3>If it doesn't look like that</h3>
+<ul><li><p><strong>Some Sounds are greyed out.</strong> Bank A's factory Sounds are saved in the Digitakt's oldest Sound format, from its first OS versions, and only the Digitakt itself can put those in a pool. On the Digitakt, with the project loaded: press <strong>[FUNC] + [SONG MODE]</strong>, select <strong>MANAGE SOUNDS</strong> and press <strong>[YES]</strong>. Press <strong>[TRIG 9]</strong> for bank A, highlight the Sound and press <strong>[YES]</strong> to select it. Press <strong>[RIGHT]</strong>, select <strong>COPY TO...</strong> and press <strong>[YES]</strong>, then select <strong>SOUND POOL</strong> and press <strong>[YES]</strong>. Save the project.</p></li><li><p><strong><em>The project's pool has room for 2 more Sounds of 128</em>.</strong> Tick fewer Sounds, or clear some of the pool on the Digitakt first.</p></li></ul>
+<p><strong>Next:</strong> the files on the +Drive (<a href="#ch-32">chapter 32</a>).</p>
+<hr>
+<h2 id="ch-32">32. The +Drive's files: what uses what, putting samples on, taking them off</h2>
+<p><strong>What you'll end up with:</strong> samples from this computer on the +Drive, ready to load; and samples that nothing uses taken off, with a copy kept here.</p>
+<p><strong>What you need:</strong> <a href="#ch-26">chapter 26</a>. Then <strong>Files</strong> in the toolbar, or <strong>Files</strong> on the Start window's Digitakt row.</p>
+<p><strong>You should see:</strong> on the left, <strong>On the +Drive</strong>: <strong>Projects</strong>, <strong>Sounds</strong>, <strong>+Drive</strong> and <strong>Factory</strong>, with how many of each. Under them, how much of the +Drive is yours and how much is free. At first, Overlook reads which samples each project uses, and says how many it has read. Nothing is called unused until it has read them all.</p>
+<h3>Finding what no project uses</h3>
+<ol><li><p>Set <strong>show</strong>, at the top, to <strong>in no project</strong>.</p>
+<p><strong>You should see:</strong> only the samples that no project and no Sound in the library uses.</p></li><li><p>Click a sample, or a folder: the inspector says which projects and Sounds use it.</p></li></ol>
+<p>To see what only one project uses, set <strong>show</strong> to <strong>everything</strong> and tick the project in the <strong>Projects</strong> table.</p>
+<h3>Putting samples on</h3>
+<ol><li><p>Click <strong>Put samples on…</strong>, pick the files on this computer, and click <strong>Open</strong>.</p>
+<p><strong>You should see:</strong> how much room they take and how much is free, and anything that gets changed on the way. The Digitakt plays mono, 48 kHz, 16-bit samples, so anything else is changed to that.</p></li><li><p>Pick the folder under <strong>Into</strong>. To make a folder for them, type its name in <strong>in a new folder</strong>. Then click <strong>Put on</strong>.</p>
+<p><strong>You should see:</strong> <em>Put 12 files on the +Drive in /BREAKS, 3.1 MB, and checked each one.</em></p></li></ol>
+<p>Each keeps its own name. One whose name is taken in that folder gets a number after it: nothing on the +Drive is written over.</p>
+<h3>Taking off what no project uses</h3>
+<ol><li><p>Tick the samples or folders.</p></li><li><p>Click <strong>Remove …</strong> (the button counts what's ticked).</p>
+<p><strong>You should see:</strong> what comes off and what stays. Before it asks, Overlook reads every project and every library Sound again, and only takes off what none of them uses. Each one that comes off is copied to this computer first.</p></li><li><p>Click the <strong>Remove</strong> button, which says how many files (<em>Remove 12 files</em>).</p>
+<p><strong>You should see:</strong> <em>Removed 12 files, 3.1 MB, from the +Drive</em>, and the folder that keeps their copies: <strong>Documents › Overlook › Removed from the Digitakt</strong>, in a folder named by the date and time.</p></li></ol>
+<h3>Putting them back</h3>
+<ol><li><p>Click <strong>Put back…</strong>.</p></li><li><p>Pick the folder <strong>Remove…</strong> made (named by its date and time), and click <strong>Open</strong> (on Windows, <strong>Select Folder</strong>).</p></li><li><p>Click <strong>Put back</strong>.</p>
+<p><strong>You should see:</strong> <em>Put 12 samples back on the +Drive, 3.1 MB, and checked each one.</em> They go back where they were, so a project that used them finds them again.</p></li></ol>
+<h3>Saving samples to this computer, and tidying folders</h3>
+<ul><li><p><strong>Save … to this computer…</strong> (it counts what's ticked) saves the ticked files and folders as WAVs, laid out as on the +Drive. The factory's samples can't be read off the Digitakt.</p></li><li><p><strong>New folder…</strong>, in the inspector, makes a folder on the +Drive.</p></li><li><p><strong>Rename or move…</strong>, in the inspector, renames or moves a sample or a folder. Projects still find a sample after it's renamed or moved, because they know each sample by its sound, not its name.</p></li></ul>
+<h3>If it doesn't look like that</h3>
+<ul><li><p><strong><em>Nothing to remove</em>.</strong> Every file you ticked is used by a project or a library Sound. Click one: the inspector names what uses it.</p></li><li><p><strong><em>They don't fit in what's free</em>.</strong> The +Drive holds 1 GB. Take off what no project uses first.</p></li><li><p><strong>The Factory folder can't be changed.</strong> It's the same on every Digitakt. Overlook reads it and never changes it.</p></li></ul>
+<p><strong>Next:</strong> send what you made in Overlook to the Digitakt (<a href="#ch-33">chapter 33</a>).</p>
+<hr>
+<h2 id="ch-33">33. Sending to the Digitakt</h2>
+<p><strong>What you'll end up with:</strong> a drum set's slices on the +Drive, each its own sample; or a whole Overlook project as a new project on the Digitakt, with its patterns, songs and samples.</p>
+<p><strong>What you need:</strong> <a href="#ch-26">chapter 26</a>, and a drum set (<a href="overlook-manual-basics.html#ch-4">chapter 4</a> or <a href="overlook-manual-everyday.html#ch-7">7</a>) or an Overlook project (<a href="overlook-manual-everyday.html#ch-8">chapter 8</a>).</p>
+<h3>A drum set's slices onto the +Drive</h3>
+<ol><li><p>Open the drum set.</p></li><li><p>Click <strong>Send…</strong> and pick <strong>The Digitakt's +Drive: each slice a sample</strong>.</p>
+<p><strong>You should see:</strong> under <strong>What's been checked</strong>, <em>The Digitakt is connected over USB</em>, and how many slices go from how many pads.</p></li><li><p>Click <strong>Send</strong>.</p>
+<p><strong>You should see:</strong> each pad's name, how much room they take, and every slice by name. Each pad's slices are named after the pad, numbered in order.</p></li><li><p>Type a name for each pad as you want the Digitakt to show it. The Digitakt keeps the name a sample first went on with, so name it now.</p></li><li><p><strong>in a new folder</strong> already holds the drum set's name, so the slices get a folder of their own. Change the name, or clear it to put them straight into the folder under <strong>Into</strong>. Click <strong>Put on</strong>.</p>
+<p><strong>You should see:</strong> <em>Put 16 slices of "First Break" on the +Drive in /FIRST BREAK</em>, and how much room they take.</p></li></ol>
+<p>On the Digitakt, they're in the sample browser, in that folder, ready to load onto a track.</p>
+<h3>An Overlook project as a new Digitakt project</h3>
+<ol><li><p>Open the project, on the <strong>Project</strong> screen.</p></li><li><p>Click <strong>Send…</strong> and pick <strong>A new Digitakt project, in</strong>, then an empty slot.</p>
+<p><strong>You should see:</strong> what goes: the patterns, the songs, how many samples and how much room they take, and that the samples go into a new folder on the +Drive. A pattern that needs more than the Digitakt's 8 tracks is flagged. Overlook doesn't decide what to leave out: you do, in the project.</p></li><li><p>A drum track's pads each get their own Digitakt track. To put one drum track's pads in a pattern each instead, pick <strong>track 1's pads, a pattern each</strong> in the menu beside the slot.</p></li><li><p>To name what the Digitakt shows for each track and its sample, click <strong>Names…</strong>, type the names, and click <strong>OK</strong>. They're kept in the project for every send after.</p></li><li><p>Click <strong>Send</strong>.</p>
+<p><strong>You should see:</strong> <em>Sent to the Digitakt: FIRST SET in slot 42</em>, with its patterns, songs, samples and the folder they went into.</p></li><li><p>On the Digitakt, press <strong>[SETTINGS]</strong>, open <strong>PROJECT</strong>, select <strong>LOAD PROJECT</strong> and load it.</p></li></ol>
+<h3>If it doesn't look like that</h3>
+<ul><li><p><strong>The Digitakt shows a sample under another name.</strong> The same sound was already on the +Drive, under the name it first went on with. The status line says which ones.</p></li><li><p><strong>Send stays greyed out.</strong> Read the warning on the Send page: most often a pattern that needs more than 8 tracks.</p></li></ul>
+<hr>
+
+<div class="pager"><a class="prev" href="overlook-manual-further.html">← Part 3: Going further</a><a class="home" href="overlook-manual.html">Contents</a><a class="next" href="overlook-manual-analog-four.html">Part 5: The Analog Four →</a></div>
+<div class="about-overlook"><p><strong>Overlook</strong> is a Mac and Windows app for the Elektron Tonverk,
+the Akai MPC, the original Digitakt and the Analog Four. Runs on the computer you already have: any Mac from 2015 on
+(macOS 11 Big Sur or later, Intel or Apple silicon), and Windows 10 or 11.
+<a href="overlook.html">What it does, and the price</a></p></div>
+</main>
+
+<div class="divider"></div>
+
+<p class="disclaimer">Overlook is an independent app and isn't affiliated with or endorsed by Elektron or Akai Professional.</p>
+
+<!-- FOOTER -->
+<footer>
+<div class="footer-logo">BRKBEATS</div>
+<p>Built by an independent developer in Austin, Texas.</p>
+<p style="margin-top:8px;">
+<a href="mailto:support@brkbeats.dev">support@brkbeats.dev</a>
+</p>
+<p style="margin-top: 14px; font-size: 13px; word-spacing: 6px;">
+<a href="/refund.html">Refund Policy</a> |
+<a href="/privacy.html">Privacy Policy</a> |
+<a href="/terms.html">Terms of Service</a>
+</p>
+<p style="margin-top:20px; font-size:12px;">© 2026 Brkbeats. All rights reserved.</p>
+</footer>
+
+  <!-- Cloudflare Web Analytics: cookieless page counts, no personal data -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6b745f9adb434fdb9da7a3e9d561f4b3"}'></script>
+</body>
+</html>

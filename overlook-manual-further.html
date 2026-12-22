@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Overlook manual, Part 3: Going further – Brkbeats</title>
+<meta name="description" content="Going further with Overlook: velocity layers and round robins, sorting a loop&#x27;s hits by type, Vary and Random no-repeat, trigs in detail, recording an instrument, wavetables, MIDI files, settings, Euclidean patterns, melody ideas, and playing a project live on the Tonverk." />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Brkbeats" />
+<meta property="og:title" content="Overlook manual, Part 3: Going further" />
+<meta property="og:description" content="Going further with Overlook: velocity layers and round robins, sorting a loop&#x27;s hits by type, Vary and Random no-repeat, trigs in detail, recording an instrument, wavetables, MIDI files, settings, Euclidean patterns, melody ideas, and playing a project live on the Tonverk." />
+<meta property="og:url" content="https://www.brkbeats.dev/overlook-manual-further.html" />
+<meta property="og:image" content="https://www.brkbeats.dev/assets/og/overlook.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=Space+Mono&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/style.css?v=6" />
+<style>
+.manual { max-width: 760px; margin: 0 auto; padding: 40px 24px 80px; }
+.manual h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 4vw, 42px); line-height: 1.15;
+  letter-spacing: -0.02em; margin: 24px 0 14px; }
+.manual h2 { font-family: 'Space Grotesk', sans-serif; font-size: 26px; line-height: 1.25; margin: 72px 0 16px;
+  padding-top: 32px; border-top: 1px solid var(--border); }
+.manual h3 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; color: var(--accent); margin: 36px 0 10px; }
+.manual p, .manual li { color: #cfcfcf; font-size: 16px; line-height: 1.7; }
+.manual p { margin: 0 0 14px; }
+.manual strong { color: var(--text); }
+.manual a { color: var(--accent); }
+.manual ol, .manual ul { padding-left: 26px; margin: 0 0 16px; }
+.manual li { margin: 8px 0; }
+.manual li > p { margin: 8px 0; }
+.manual code { font-family: var(--mono); font-size: 13.5px; background: var(--card); padding: 1px 5px; border-radius: 4px; }
+.manual pre { background: var(--card); padding: 12px 16px; border-radius: 8px; overflow-x: auto; }
+.manual pre code { background: none; padding: 0; }
+.manual img { display: block; max-width: 100%; height: auto; margin: 14px 0 18px; border-radius: 8px;
+  border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.5); }
+.manual table { border-collapse: collapse; margin: 14px 0 20px; width: 100%; font-size: 15px; }
+.manual th, .manual td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top;
+  color: #cfcfcf; }
+.manual th { background: var(--card); color: var(--text); font-family: 'Space Grotesk', sans-serif; font-weight: 600; }
+.manual blockquote { margin: 18px 0; padding: 10px 18px; border-left: 3px solid var(--accent); background: var(--surface);
+  border-radius: 0 8px 8px 0; }
+.manual blockquote p { margin: 6px 0; }
+.manual hr { display: none; }
+.draft-note { border: 1px solid var(--accent-dim); background: rgba(255,140,0,0.06); border-radius: 10px;
+  padding: 16px 20px; margin: 8px 0 28px; }
+.draft-note p { margin: 0 0 8px; color: var(--text); }
+.draft-note p:last-child { margin-bottom: 0; }
+.manual .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent); margin: 0; }
+.manual h1.part { margin: 96px 0 10px; padding-top: 36px; border-top: 2px solid var(--accent-dim); }
+.manual h1.part + p { color: var(--muted); }
+.toc { border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; margin: 8px 0 28px; background: var(--surface); }
+.toc h2 { margin: 0 0 10px; padding: 0; border: none; font-size: 18px; }
+.toc p { margin: 14px 0 4px; color: var(--text); font-family: 'Space Grotesk', sans-serif; font-weight: 600; }
+.toc ul { list-style: none; padding-left: 0; margin: 0; columns: 2; column-gap: 28px; }
+.toc li { margin: 3px 0; font-size: 15px; line-height: 1.45; break-inside: avoid; }
+.toc a { text-decoration: none; }
+.manual h1, .manual h2, .manual h3 { scroll-margin-top: 80px; }
+.manual h1.part-title { margin: 14px 0 14px; }
+.manual .eyebrow a { color: var(--accent); text-decoration: none; }
+.toc.part-toc ul { columns: 1; }
+.pager { display: flex; justify-content: space-between; gap: 16px; margin: 72px 0 0; padding-top: 24px;
+  border-top: 1px solid var(--border); font-family: 'Space Grotesk', sans-serif; font-size: 15px; }
+.pager a { text-decoration: none; }
+.pager .next { text-align: right; margin-left: auto; }
+.pager .home { text-align: center; }
+.about-overlook { margin: 40px 0 0; padding: 16px 20px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface); }
+.about-overlook p { margin: 0; font-size: 15px; }
+@media (max-width: 600px) { .toc ul { columns: 1; } }
+@media (max-width: 600px) { .manual { padding: 24px 16px 60px; } .manual table { font-size: 14px; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+<a class="nav-logo" href="/">BRKBEATS</a>
+<div class="nav-links">
+<a class="nav-link" href="/#products">All Products</a>
+</div>
+<a class="nav-buy" href="overlook.html">Overlook</a>
+</nav>
+
+<main class="manual">
+<p class="eyebrow"><a href="overlook-manual.html">Overlook manual</a> · draft, for Overlook 0.9.5</p>
+<h1 class="part-title" id="part-3">Part 3: Going further</h1>
+<p>Only when you want them, in any order. Each chapter starts from what Parts 1 and 2 showed.</p>
+<div class="toc part-toc" role="navigation" aria-label="In this part"><h2>In this part</h2><ul><li><a href="overlook-manual-further.html#ch-14">14. Velocity layers and round robins</a></li><li><a href="overlook-manual-further.html#ch-15">15. Sorting a loop's hits by type, and the slice library</a></li><li><a href="overlook-manual-further.html#ch-16">16. Vary and Random no-repeat</a></li><li><a href="overlook-manual-further.html#ch-17">17. Trigs in detail</a></li><li><a href="overlook-manual-further.html#ch-18">18. Recording an instrument: Row, and Auto-sample (Mac)</a></li><li><a href="overlook-manual-further.html#ch-19">19. Wavetables</a></li><li><a href="overlook-manual-further.html#ch-20">20. Other samplers' instruments, and Batch</a></li><li><a href="overlook-manual-further.html#ch-21">21. MIDI files in and out</a></li><li><a href="overlook-manual-further.html#ch-22">22. Settings</a></li><li><a href="overlook-manual-further.html#ch-23">23. Euclidean patterns</a></li><li><a href="overlook-manual-further.html#ch-24">24. Melody ideas</a></li><li><a href="overlook-manual-further.html#ch-25">25. Playing a project live on the Tonverk</a></li></ul></div><h2 id="ch-14">14. Velocity layers and round robins</h2>
+<p><strong>What you'll end up with:</strong> a snare pad that plays a soft hit when the trig is soft and a hard hit when it's hard (velocity layers), and a snare pad that plays a different hit each time, so a roll doesn't sound like a machine gun (round robins).</p>
+<p><strong>What you need:</strong> a few recordings of one drum: a soft and a hard hit, or three hits played the same. This chapter uses <em>Snare hard.wav</em>, <em>Snare soft.wav</em> and <em>Snare 1.wav</em> to <em>Snare 3.wav</em>.</p>
+<p>On the Tonverk, a pad's samples sit in <strong>velocity layers</strong>. A trig's velocity (VEL) picks the layer. Inside one layer, several samples are <strong>round robins</strong>: the pad plays the next one each time it's hit.</p>
+<h3>Velocity layers: soft and hard</h3>
+<ol><li><p>Start a new drum set and click <strong>Build</strong>, under the pads.</p></li><li><p>In the file browser, open the folder with your snares.</p></li><li><p>Click pad <strong>D</strong>.</p></li><li><p>Click the hard snare, <em>Snare hard.wav</em>.</p>
+<p><strong>You should see:</strong> in the inspector, a table under the Pad section with one row, <strong>L1</strong>, and <em>Snare hard.wav</em> under it.</p></li><li><p>Click <strong>+ Layer</strong>, then click the soft snare, <em>Snare soft.wav</em>.</p>
+<p><strong>You should see:</strong> two layers. <strong>L1</strong>, the hard snare, plays on velocities <strong>64–127</strong>. <strong>L2</strong>, the soft snare, plays on <strong>0–63</strong>.</p>
+<img alt="Two velocity layers on pad D" src="assets/manual/layers-inspector.jpg" width="362" height="460" loading="lazy"></li><li><p>Click a file's name in the table to hear it.</p></li></ol>
+<p>The first layer you add plays on the highest velocities, so start with the loudest hit and add the softer ones after it, one <strong>+ Layer</strong> each. On the Tonverk, set a trig's <strong>VEL</strong> to 64 or more for the hard snare, and under 64 for the soft one. The <strong>P-lock map</strong>, folded at the bottom of the inspector (click its name to open it), gives a velocity to dial for each layer.</p>
+<p>Leave <strong>velocity to vol</strong> as it is for layers like these: a soft trig then also plays quieter, as a real drum does. (A sliced loop is different: see <a href="overlook-manual-everyday.html#ch-7">chapter 7</a>, step 3.)</p>
+<h3>Round robins: a different hit each time</h3>
+<ol><li><p>Start another new drum set, click <strong>Build</strong>, and click pad <strong>D</strong>.</p></li><li><p>Click the first snare, <em>Snare 1.wav</em>.</p></li><li><p>Click <strong>+</strong> on the <strong>L1</strong> row of the table.</p>
+<p><strong>You should see:</strong> the <strong>+</strong> lit: the next file you click joins layer 1.</p></li><li><p>Click <em>Snare 2.wav</em>.</p>
+<p><strong>You should see:</strong> <em>… joined layer 1 as a round robin. Click its + again to add another</em>. The <strong>+</strong> goes out by itself.</p></li><li><p>Click <strong>+</strong> on the <strong>L1</strong> row again, then <em>Snare 3.wav</em>.</p>
+<p><strong>You should see:</strong> all three listed under <strong>L1</strong>, and <em>up to 3 round robin</em> under the waveform.</p>
+<img alt="Three round robins in one layer" src="assets/manual/rr-inspector.jpg" width="362" height="394" loading="lazy"></li></ol>
+<p><strong>round robin</strong>, in the Pad section (or <strong>order</strong> on a layer's row), decides the order: <strong>Random, no repeat</strong> shuffles them without playing one twice in a row, and <strong>Forward</strong> plays them in turn. Overlook offers these two; since OS 1.5 the Tonverk's own editor has a few more.</p>
+<p>Layers and round robins go together: give every layer its own round robins with the <strong>+</strong> on its row. Three hard hits in L1 and three soft ones in L2 is a pad that sounds played.</p>
+<h3>If it doesn't look like that</h3>
+<ul><li><p><strong>The soft snare plays on the high velocities.</strong> It went in first. Click <strong>Empty pad</strong> and start again with the hard one, or set <strong>layer 1 on</strong> to <strong>vel 0</strong>: the first layer then plays on the lowest velocities.</p></li><li><p><strong>A file joined a layer when you wanted a new one.</strong> Press <strong>⌘Z</strong> to take it off, then click the file again without the <strong>+</strong>.</p></li></ul>
+<p><strong>Next:</strong> <a href="#ch-15">chapter 15</a> builds pads from slices of your loops, sorted by type.</p>
+<hr>
+<h2 id="ch-15">15. Sorting a loop's hits by type, and the slice library</h2>
+<p><strong>What you'll end up with:</strong> the hits of several drum loops sorted onto pads by what they are, kicks on one pad, snares on the next, hats on the next, and every one of them kept in the <strong>slice library</strong>, to build other kits from later.</p>
+<p><strong>What you need:</strong> two or three drum loops. This chapter uses three: <em>Brkbeats Break</em>, <em>Brkbeats Break 2</em> and <em>Brkbeats Hats</em>.</p>
+<h3>Sort by type</h3>
+<ol><li><p>Start a new drum set. It opens on <strong>Slice</strong>.</p></li><li><p>Slice the first loop onto pad <strong>C</strong>, as in <a href="overlook-manual-everyday.html#ch-7">chapter 7</a>: click pad <strong>C</strong>, then the loop.</p></li><li><p>Click pad <strong>D</strong> and the second loop, then pad <strong>E</strong> and the third.</p></li><li><p>Click <strong>Sort by type…</strong>, at the top right of the pads.</p>
+<p><strong>You should see:</strong> where each type will go, with how many slices: kicks to pad <strong>C</strong>, snares to <strong>D</strong>, hats to <strong>E</strong>, and everything else (tails, percussion, hits that start in the middle of a sound) to <strong>F</strong>.</p>
+<img alt="The Sort by type sheet" src="assets/manual/sort-sheet-box.jpg" width="1174" height="270" loading="lazy"></li><li><p>Click <strong>Sort</strong>.</p>
+<p><strong>You should see:</strong> the pads named <strong>Kick</strong>, <strong>Snare</strong>, <strong>Hat</strong> and <strong>Other</strong>, each with how many slices it holds. The status line ends <em>velocity to vol off, so VEL picks the slice at full level</em>, with <strong>Turn it back</strong> beside it: leave it off.</p>
+<img alt="The pads, sorted" src="assets/manual/sorted-pads.jpg" width="911" height="185" loading="lazy"></li><li><p>Click a pad and its slices are lit in the waveform. To hear one, click it there.</p></li><li><p>Give the kit a name and <strong>File › Save</strong> (⌘S).</p></li></ol>
+<p>Each pad holds up to 128 slices, and <strong>VEL</strong> on the Tonverk picks one. If a type has more, it carries on onto the next pad. <strong>⌘Z</strong> puts the pads back as they were.</p>
+<p>If the sheet says some trigs are left out: two slices would have played on one pad on the same step, and a pad plays one at a time.</p>
+<h3>The slice library</h3>
+<p>Saving puts every slice from a pad with a type (Kick, Snare, Hat, Clap…) into the <strong>slice library</strong>, from every drum set you save. The kicks you cut from one loop can then go into a kit with the snares from another. <strong>Other</strong> stays out.</p>
+<ol><li><p>Click <strong>Library</strong>, at the top of the file browser.</p>
+<p><strong>You should see:</strong> each type with how many slices you have of it: <em>Kick 10</em>, <em>Snare 16</em>, <em>Hat 7</em>.</p></li><li><p>Click <strong>Kick</strong>.</p>
+<p><strong>You should see:</strong> every kick in the library, each with the loop it came from.</p>
+<img alt="The slice library, showing its kicks" src="assets/manual/library-browser.jpg" width="325" height="922" loading="lazy"></li><li><p>Click a kick to hear it.</p></li></ol>
+<p>To put them on a pad, in any drum set: click the pad, then pick the slices (⌘-click for more than one, Ctrl-click on Windows) and click <strong>Add to pad</strong>. Each goes on as its own velocity layer. Or pick a number beside <strong>Fill pad</strong> (128 is the most) and click <strong>Fill pad</strong>: it deals that many of the type onto the pad at random, none twice.</p>
+<p><strong>Files</strong>, beside <strong>Library</strong>, takes the browser back to your folders.</p>
+<p>To add a slice to the library yourself, name its pad's <strong>type</strong> in the Pad section (Kick, Snare, Hat, or your own word), then save.</p>
+<h3>If it doesn't look like that</h3>
+<ul><li><p><strong>The library is empty.</strong> Only saved drum sets go in, and only pads with a type. Name the pads' types and save again. <strong>Add documents</strong> takes in the drum sets you saved before.</p></li><li><p><strong>A slice is in the wrong type.</strong> Pick it, type the right one in <strong>Change type</strong> and press Return.</p></li></ul>
+<p><strong>Next:</strong> <a href="#ch-16">chapter 16</a> shuffles a sliced loop into new patterns.</p>
+<hr>
+<h2 id="ch-16">16. Vary and Random no-repeat</h2>
+<p><strong>What you'll end up with:</strong> your sliced loop from <a href="overlook-manual-everyday.html#ch-7">chapter 7</a> playing its slices in a new order each pattern, and a few varied copies of a pattern to chain into a song.</p>
+<p><strong>What you need:</strong> the sliced loop from <a href="overlook-manual-everyday.html#ch-7">chapter 7</a>, saved, with <strong>velocity to vol</strong> off (<a href="overlook-manual-everyday.html#ch-7">chapter 7</a>, step 3).</p>
+<p>Both work on a pattern in a project, so start by putting the loop in one.</p>
+<ol><li><p>Open the loop's document and click <strong>Use in project</strong>.</p>
+<p><strong>You should see:</strong> the pattern open in the project, with the loop's slices in order: <strong>sl 1</strong>, <strong>sl 2</strong>, <strong>sl 3</strong>… on the steps where they were played.</p></li></ol>
+<h3>Random no-repeat: the same rhythm, the slices shuffled</h3>
+<ol start="2"><li><p>In the inspector's <strong>Pattern</strong> section, click <strong>Random no-repeat</strong>.</p>
+<p><strong>You should see:</strong> trigs on the same steps, each playing a different slice now. Every slice plays once before any plays again.</p>
+<img alt="The break, shuffled" src="assets/manual/shuffled-grid.jpg" width="911" height="290" loading="lazy"></li><li><p>Press <strong>▶</strong> (or Space) to hear it. Click <strong>Random no-repeat</strong> again for another shuffle.</p></li></ol>
+<p>To keep a trig where it is (the snare on 5 and 13, say), click it and press <strong>K</strong>, or tick <strong>keep</strong> in the Step section. A kept trig is framed, and the shuffle leaves it alone. <strong>density</strong>, just above the button, shuffles onto fewer of the steps: 75, 50 or 25%.</p>
+<p><strong>Rotate</strong>, beside it, moves every slice along one trig instead: the rhythm stays, and each trig plays the slice of the trig before it.</p>
+<h3>Vary: copies of a pattern, each a little different</h3>
+<ol start="4"><li><p>Click <strong>Vary…</strong>, in the bar over the steps.</p>
+<img alt="The Vary sheet" src="assets/manual/vary-sheet-box.jpg" width="414" height="349" loading="lazy"></li><li><p>Leave it as it is the first time: <strong>3</strong> copies, <strong>some</strong> change, <strong>more each time</strong>.</p></li><li><p>Click <strong>Vary</strong>.</p>
+<p><strong>You should see:</strong> <em>A02 · 2 of 4 on track 1</em> in the bar: the first copy. <strong>‹</strong> and <strong>›</strong>, either side of it, step through the patterns.</p></li></ol>
+<p>The copies are new patterns of the project, right after this one: A02, A03 and A04 on the Project screen. <strong>⌘Z</strong> takes them all away again. What each copy may change:</p>
+<ul><li><p><strong>swap pads, same rhythm</strong>: a trig moves to another pad on its step (on a kit sorted by type, only to a pad of its type).</p></li><li><p><strong>other slices</strong>: a sliced loop's trig plays another of its slices.</p></li><li><p><strong>PROB on a trig or two</strong>: a trig plays only some of the time.</p></li><li><p><strong>add and take away trigs</strong>: off to begin with.</p></li><li><p><strong>keep the downbeat</strong>: every copy starts the same.</p></li></ul>
+<p>Kept trigs stay as they are in every copy.</p>
+<h3>On the Tonverk</h3>
+<p>What Random no-repeat and Vary make are ordinary trigs. Send the project (<a href="overlook-manual-everyday.html#ch-8">chapter 8</a>) and the Tonverk plays exactly what you heard, the same every time round. Chain the patterns into a song on the Tonverk, or in the Project screen's song before you send.</p>
+<p><strong>Next:</strong> <a href="#ch-17">chapter 17</a> goes into a single trig: PROB, conditions, rolls.</p>
+<hr>
+<h2 id="ch-17">17. Trigs in detail</h2>
+<p><strong>What you'll end up with:</strong> trigs that do more than play: one that plays half the time, one that plays every fourth time round, a hi-hat roll, a hit played backwards. Everything here is a setting the Tonverk's own TRIG page has, and it goes to the card with the trig.</p>
+<p><strong>What you need:</strong> a pattern open in a project (<a href="overlook-manual-everyday.html#ch-8">chapter 8</a>).</p>
+<h3>Set up one trig</h3>
+<ol><li><p>Click pad <strong>D</strong> (the snare), then click its trig on step <strong>13</strong>.</p>
+<p><strong>You should see:</strong> the trig outlined, and the inspector's <strong>Step</strong> section on it: <em>step 13</em>.</p></li><li><p>Type <strong>50</strong> in <strong>prob</strong> and press Return.</p>
+<p><strong>You should see:</strong> <em>50%</em> in the trig's corner. Press <strong>▶</strong>: the snare on 13 plays about half the time round.</p>
+<img alt="The Step section, with PROB 50" src="assets/manual/step-inspector.jpg" width="351" height="504" loading="lazy"></li></ol>
+<h3>What's in the Step section</h3>
+<table><tr><th>field</th><th>does</th><th>on the Tonverk</th></tr><tr><td><strong>micro</strong></td><td>the trig a little early or late</td><td>micro timing: [TRIG] + [LEFT] / [RIGHT]</td></tr><tr><td><strong>pitch</strong></td><td>this trig only, up or down in semitones</td><td>a lock on the pad's TUNE</td></tr><tr><td><strong>play</strong></td><td>forward, reverse, or looped</td><td>a lock on PLAY</td></tr><tr><td><strong>start</strong></td><td>where in the sample it starts, 0 to 120</td><td>a lock on STRT</td></tr><tr><td><strong>length</strong></td><td>how much of the sample it plays, 0 to 120</td><td>a lock on LEN</td></tr><tr><td><strong>cond</strong></td><td>plays some times round: <em>4:4</em> the fourth of every four, <em>!4:4</em> every time but, <em>1ST</em> only the first</td><td>COND</td></tr><tr><td><strong>prob</strong></td><td>the chance it plays, each time round</td><td>PROB</td></tr><tr><td><strong>retrig</strong></td><td>a roll: the trig plays again at this rate</td><td>RTRG and RTIM</td></tr><tr><td><strong>hits</strong></td><td>how many times the roll plays</td><td>LEN</td></tr><tr><td><strong>fade</strong></td><td>the roll fading out (to -127) or in (to +127)</td><td>RVEL</td></tr><tr><td><strong>keep</strong></td><td>the shuffle, Rotate and Vary leave it alone</td><td>Overlook's own: nothing goes to the card</td></tr><tr><td><strong>vel · Random</strong></td><td>a drum trig: a slice at random (on every selected trig, none twice)</td><td>VEL</td></tr><tr><td><strong>locks</strong></td><td>the trig's other knob locks: <strong>×</strong> takes one off this trig, <strong>every trig</strong> off the whole pattern</td><td>its locks</td></tr></table>
+<p>Empty means the pad's own setting. <strong>Delete trig</strong> takes the trig off.</p>
+<p>A drum trig's velocity is set by dragging the trig up or down. On an instrument, a trig also has <strong>vel</strong> and <strong>len</strong> in the Step section, and its note: play a key while the trig is selected.</p>
+<h3>More than one trig at once</h3>
+<p><strong>⌘-click</strong> (Ctrl-click on Windows) more trigs, and the Step section sets them all. Drag a trig sideways to move it to another step, with everything on it.</p>
+<p>To copy them, press <strong>⌘C</strong> (<strong>⌘X</strong> to cut), then <strong>⌘V</strong> and click the step where the first one goes; Esc cancels. <strong>⌘D</strong> puts a copy right after them. Trigs take all their locks with them when they're moved, copied or pasted. <strong>⌘Z</strong> doesn't stop the preview: what comes back plays from the next step.</p>
+<h3>A hi-hat roll</h3>
+<ol><li><p>Click pad <strong>E</strong> (the hat) and click a hat trig.</p></li><li><p>Set <strong>retrig</strong> to <strong>1/32</strong> and <strong>hits</strong> to <strong>4</strong>.</p></li><li><p>Press <strong>▶</strong>: four quick hats in the space of two steps.</p></li></ol>
+<p><strong>fade</strong> at <strong>-60</strong> makes the roll die away. A pad's next trig cuts its roll: if the <strong>≋</strong> in the trig's corner turns amber, some hits won't play, and hovering it says which trig cuts them.</p>
+<h3>Chords, the arpeggiator and humanize</h3>
+<p>On an instrument's pattern, <strong>Track › Chord · Arp · Glide…</strong> sets the track's chord mode, arpeggiator and glide, as the Tonverk has them, and they go to the card with the track. <strong>Track › Humanize…</strong> gives a part a played feel: each trig a little early or late, a little softer or harder. Close it to keep what you hear; <strong>⌘Z</strong> takes it back.</p>
+<h3>Recording what you play</h3>
+<p><strong>●</strong>, beside <strong>▶</strong> in the bar at the top, records what you play on a MIDI keyboard (or the Tonverk's keys) into the pattern while it loops. On a drum set, the white keys from middle C play the pads, C to the C above. The menu beside it decides the feel: <strong>as played</strong> keeps what you played off the grid as micro timing, <strong>on the steps</strong> puts every note on the nearest step. Each time round adds to the last. <strong>⌘Z</strong> takes a whole take back.</p>
+<p><strong>Next:</strong> <a href="#ch-18">chapter 18</a> makes an instrument from a recording.</p>
+<hr>
+<h2 id="ch-18">18. Recording an instrument: Row, and Auto-sample (Mac)</h2>
+<p><strong>What you'll end up with:</strong> an instrument, a sample on every note you played, made from one recording of you playing up the instrument one note at a time (Row), or from a synth Overlook plays by itself (Auto-sample).</p>
+<p><strong>What you need:</strong> for Row, a recording of single notes going up (or down), or the instrument plugged into the Tonverk's <strong>IN A</strong>. For Auto-sample, a synth that takes MIDI. Recording in Overlook is Mac only for now: on Windows, record in another app and use Row on the file.</p>
+<h3>Row: one note at a time</h3>
+<ol><li><p>Click <strong>Instrument</strong> in the Start window (or the toolbar).</p></li><li><p>Click <strong>Row</strong>, under the keyboard.</p></li><li><p>Click your recording in the file browser.</p>
+<p><strong>You should see:</strong> the recording, with a line at each note and its name, and the notes in a row under it: <em>8 notes · 8 slices · ascending</em>.</p>
+<img alt="A row of eight notes, found" src="assets/manual/row-middle.jpg" width="911" height="703" loading="lazy"></li><li><p>Check the names against what you played. Overlook names notes the Tonverk's way: middle C is <strong>C3</strong>, so a guitar's low E is <strong>E1</strong>.</p></li><li><p>Click <strong>Build instrument</strong>, in the inspector's <strong>Build</strong> section.</p>
+<img alt="The Notes and Build sections" src="assets/manual/row-inspector.jpg" width="351" height="352" loading="lazy">
+<p><strong>You should see:</strong> <strong>Build</strong>, with a zone on the keyboard for each note.</p></li><li><p>Play the keys to hear it. Name it, save it, and send it to the card as in <a href="overlook-manual-basics.html#ch-5">chapter 5</a>: it goes to <strong>User/Multi-sampled Instruments</strong>. On the Tonverk, give a track the <strong>MULTI PLAYER</strong> machine and load it there.</p></li></ol>
+<h3>Recording the row in Overlook</h3>
+<p>In Row, the inspector's <strong>Recording</strong> section records straight in. <strong>record from</strong> starts on the Tonverk's <strong>In A</strong>.</p>
+<ol><li><p>Play your loudest note and watch <strong>level</strong>: keep it out of the red. A clipped take can't be fixed afterwards.</p></li><li><p>Click <strong>● Record</strong> and play up the instrument one note at a time. Let each note ring as long as you want it, then mute it before the next.</p></li><li><p>Click <strong>■ Stop</strong>. The notes appear as in step 3 above.</p></li></ol>
+<p>Every take is kept as a WAV, in <strong>Music › Overlook › Recordings</strong> unless you choose another folder with <strong>Takes folder…</strong>. Play a note two or three times for round robins. To play each note soft and loud for velocity layers, set <strong>repeats</strong> to <strong>Layers by level, round robins alike</strong> first.</p>
+<p>Overlook doesn't play the input back while you record, as you'd hear it late: listen through what it's plugged into. A guitar with passive pickups needs a DI box or any pedal between it and IN A.</p>
+<h3>Auto-sample: Overlook plays the synth</h3>
+<ol><li><p>In an instrument, click <strong>Auto-sample</strong>, under the keyboard.</p></li><li><p>In the <strong>Synth</strong> section, set <strong>midi out</strong> to the synth's MIDI port and its <strong>channel</strong>. In <strong>Recording</strong>, set <strong>record from</strong> to where its audio comes in. For the Tonverk itself, pick <strong>Elektron Tonverk</strong> in <strong>midi out</strong> and the channel of the track to sample: the recording input is picked for you.</p></li><li><p>Click <strong>Test note</strong> and set the level: out of the red.</p></li><li><p>In <strong>Notes</strong>, set <strong>from</strong> and <strong>to</strong> (the lowest and highest notes), <strong>every</strong> (how far apart the sampled notes are) and <strong>velocities</strong> (<em>100</em> is one layer; <em>40 80 127</em> is three).</p></li><li><p>Click <strong>● Start</strong>. Overlook plays every note and records it.</p></li><li><p>When it's done, click <strong>Build instrument</strong>.</p></li></ol>
+<h3>If it doesn't look like that</h3>
+<ul><li><p><strong>A note is missing.</strong> It was too quiet, or ran into the next one. Move <strong>sensitivity</strong> in <strong>Notes</strong>, or record that note again.</p></li><li><p><strong>The names are off by an octave.</strong> Change <strong>middle C</strong> in the inspector's <strong>Instrument</strong> section to match how you count.</p></li></ul>
+<p><strong>Next:</strong> <a href="#ch-19">chapter 19</a> makes a wavetable.</p>
+<hr>
+<h2 id="ch-19">19. Wavetables</h2>
+<p><strong>What you'll end up with:</strong> a wavetable on the card, ready for the Tonverk's <strong>Wavefinder</strong> machine.</p>
+<p><strong>What you need:</strong> nothing. Overlook can make one from scratch, or from any sample with a pitch.</p>
+<ol><li><p>Click <strong>Wavetable</strong> in the Start window (or the toolbar).</p></li><li><p>In the inspector's <strong>Table</strong> section, open <strong>shapes</strong> and pick <strong>Formant sweep</strong>, under <strong>Generate</strong>.</p>
+<p><strong>You should see:</strong> the table drawn as a stack of waves, 64 of them, and <em>Formant sweep · 64 cycles</em> above it.</p>
+<img alt="A Formant sweep wavetable" src="assets/manual/wavetable.jpg" width="1600" height="1004" loading="lazy"></li><li><p>Press <strong>▶ Sweep</strong> (or Space) to hear the table from its first wave to its last. Move <strong>pos</strong> to hear one wave, or play the keys.</p></li><li><p>Name it, then click <strong>Send…</strong>, pick <strong>The Tonverk's card</strong> and click <strong>Send</strong>. It goes to <strong>User/Wavetables</strong>.</p></li><li><p>On the Tonverk, load it into the project's wavetable pool and pick it for <strong>W1</strong> or <strong>W2</strong> on the Wavefinder. Move <strong>POS</strong> to hear it move: with POS parked you hear one wave of 64.</p></li></ol>
+<p><strong>From a sample:</strong> pick <strong>— from a sample —</strong> in <strong>shapes</strong> and click a file with a clear pitch: a held synth note, a sung vowel. <strong>From single cycles</strong> (libraries of one wave per file): pick <strong>— single cycles, stacked —</strong> and click the files in the order you want them.</p>
+<p><strong>Batch…</strong>, in the toolbar, makes a table from every file in the folder open in the browser, all with the same settings.</p>
+<p>Don't rename a wavetable by hand. Its name ends in its wave size (<em>_wt1024</em>), and the Tonverk reads the size from the name: without it, a table can play octaves too high. Overlook always names it right.</p>
+<p><strong>Next:</strong> <a href="#ch-20">chapter 20</a> brings in instruments made for other samplers.</p>
+<hr>
+<h2 id="ch-20">20. Other samplers' instruments, and Batch</h2>
+<p><strong>What you'll end up with:</strong> an instrument made for another sampler (SFZ, Decent Sampler, Logic's Sampler, an MPC program, a SoundFont or an Ableton Live instrument) playing on the Tonverk. Or a whole folder of them, converted at once.</p>
+<p><strong>What you need:</strong> the instrument file and its samples, as they came.</p>
+<h3>One instrument</h3>
+<ol><li><p>Choose <strong>File › Open…</strong> and pick the instrument file (or drop it on the window).</p>
+<p><strong>You should see:</strong> <strong>Import instrument</strong>, with what's in it: how many key zones and samples, and the notes they cover.</p>
+<img alt="The Import instrument sheet" src="assets/manual/import-box.jpg" width="1600" height="358" loading="lazy"></li><li><p>Check <strong>as</strong>: <strong>Multi-sample</strong> for an instrument played across the keys, or a drum set for a kit. An MPC program chooses for you.</p></li><li><p>Click <strong>Open in slicer</strong>.</p>
+<p><strong>You should see:</strong> the instrument open in Overlook, its zones on the keyboard. Play it.</p></li><li><p>Save it and send it to the card, as in <a href="overlook-manual-basics.html#ch-5">chapter 5</a>. On the Tonverk it's a <strong>MULTI PLAYER</strong> instrument (a drum set: <strong>SUBTRACKS</strong>).</p></li></ol>
+<p><strong>Write file…</strong>, instead of Open in slicer, writes it straight to a folder without opening it.</p>
+<h3>A whole folder: Batch</h3>
+<ul><li><p><strong>File › Batch Instruments…</strong> converts every instrument in a folder and the folders inside it. <strong>make</strong> chooses what it looks for: instrument files to convert, or samples named by their note (<em>Piano C3.wav</em>, <em>Piano D#3.wav</em>), grouped into one instrument per name. Set <strong>from</strong>, then <strong>to</strong>: a folder, or <strong>Tonverk card</strong>. It says what it found before anything is written. Click <strong>Convert</strong>.</p></li><li><p><strong>File › Batch Kits…</strong>, in a drum set, slices every loop in a folder into a kit of its own, each cut the way the selected pad's loop is cut.</p></li><li><p><strong>Batch…</strong>, on the wavetable screen, makes a wavetable of every file in a folder (<a href="#ch-19">chapter 19</a>).</p></li></ul>
+<p>None of them change the document on screen.</p>
+<h3>If it doesn't look like that</h3>
+<ul><li><p><strong>Samples are missing.</strong> The instrument file names samples that aren't beside it. Put the whole folder it came in back together, then open it again.</p></li><li><p><strong>As a drum set it becomes more than one kit.</strong> A drum set holds eight pads. As a multi-sample it stays one file.</p></li></ul>
+<p><strong>Next:</strong> <a href="#ch-21">chapter 21</a> brings in MIDI files.</p>
+<hr>
+<h2 id="ch-21">21. MIDI files in and out</h2>
+<p><strong>What you'll end up with:</strong> a drum part from a MIDI file playing on your kit in a project's pattern, ready to send to the Tonverk. And the other way: a pattern saved as a MIDI file, for a DAW.</p>
+<p><strong>What you need:</strong> a MIDI file and a kit. This chapter uses <em>Two bars of drums.mid</em>, General MIDI drums, on the kit from <a href="overlook-manual-basics.html#ch-4">chapter 4</a>.</p>
+<h3>In</h3>
+<ol><li><p>Open your kit and click <strong>Use in project</strong>, as in <a href="overlook-manual-everyday.html#ch-8">chapter 8</a>.</p></li><li><p>Choose <strong>File › Import MIDI File…</strong> and pick the file (or drop it on the window). Or click <strong>MIDI</strong>, at the top of the file browser beside <strong>Files</strong> and <strong>Library</strong>: your MIDI files sorted into melodies, chords, bass and drums, then by key. Type in <strong>Find</strong> to search by name, key or tempo, click one to hear it on the sound you're on, and click <strong>Use</strong>. On a Mac it lists every MIDI file Spotlight finds; on Windows, the ones in Documents, Downloads, Music and the Desktop; on both, the MIDI files folder in Settings too.</p>
+<p><strong>You should see:</strong> the MIDI sheet: the file's drum track ticked, and under <strong>map</strong>, which pad each drum goes to: <em>Kick</em> to pad C3, <em>Snare</em> to D3, <em>Closed Hat</em> to E3.</p>
+<img alt="The MIDI sheet" src="assets/manual/midi-box.jpg" width="752" height="620" loading="lazy"></li><li><p>Read the box at the bottom: it says what the file becomes. Here, <em>2 bars that repeat became 1 bar</em>: the second bar's different kicks play by trig condition, the Tonverk's own way of writing a fill.</p></li><li><p>Click <strong>Import</strong>.</p>
+<p><strong>You should see:</strong> the trigs on the pads. Press <strong>▶</strong>.</p></li></ol>
+<p>Anything played off the grid stays where it was played, as micro timing (<strong>timing: Keep the feel</strong>). For a tight part, pick <strong>Snap to the steps</strong> in step 3. A file that isn't General MIDI: pick <strong>One pad per note, low to high</strong> in <strong>map</strong>, or set each drum's pad yourself in the table. <strong>Save map…</strong> keeps it for next time.</p>
+<h3>Out</h3>
+<ul><li><p><strong>File › Save MIDI…</strong>, in a project's pattern, saves the pattern as a MIDI file: drums on channel 10, every note where it plays.</p></li><li><p><strong>On the card:</strong> in the <strong>Tonverk Card</strong> screen's <strong>Projects</strong> tab, pick a project and a pattern. The inspector has <strong>Save as MIDI…</strong>: every track with notes, each on its own channel.</p></li><li><p><strong>MIDI files for the Tonverk</strong>, on the Project screen's <strong>Send…</strong> page, writes a MIDI file for every pattern of your project: with the project on the Tonverk, a DAW can play the Tonverk from it, as its own sequencer would.</p></li></ul>
+<p>A trig that plays some of the time (PROB) or some times round (COND) can't be written as plain MIDI, so the file plays the pattern round several times (<strong>MIDI plays</strong>: 4× to begin with), each trig only where it would sound.</p>
+<p><strong>Next:</strong> <a href="#ch-22">chapter 22</a> is Settings.</p>
+<hr>
+<h2 id="ch-22">22. Settings</h2>
+<p><strong>Overlook › Settings…</strong> (⌘,) opens them. On Windows: <strong>File › Settings…</strong> (Ctrl+,). <strong>Done</strong> or Esc closes them.</p>
+<h3>Every new kit with velocity to vol off</h3>
+<p>Slicing (<strong>Slice</strong>, <strong>Fill pad</strong>, <strong>Sort by type…</strong>) turns <strong>velocity to vol</strong> off by itself, so no sliced loop fades out. To start every new drum set with it off, Build's too:</p>
+<ol><li><p>Open Settings.</p></li><li><p>Under <strong>New documents</strong>, set <strong>velocity to vol</strong> to <strong>off</strong>.</p></li><li><p>Click <strong>Done</strong>.</p>
+<img alt="New documents, in Settings" src="assets/manual/settings-new.jpg" width="646" height="286" loading="lazy"></li></ol>
+<p>Each document keeps its own after that, on its <strong>Send…</strong> page under <strong>How it's written</strong>. Changing Settings doesn't change a document you already have.</p>
+<h3>What else is in Settings</h3>
+<ul><li><p><strong>Locations</strong>: the folder each kind of file opens from and saves to: documents, drum sets, instruments, wavetables, MIDI files, takes, chord banks. <strong>Change…</strong> picks one.</p></li><li><p><strong>New documents</strong>: how a new drum set or instrument is written: <strong>files</strong> (<strong>Separate</strong>, one per sample, or <strong>One WAV</strong>), <strong>format</strong> (32-bit float, 24-bit, 16-bit or FLAC), <strong>fit to bpm</strong>, <strong>velocity to vol</strong> and <strong>preset</strong>.</p></li><li><p><strong>Saving</strong>: <strong>keep a copy of the audio</strong> beside each document you save, and <strong>copy the card's projects</strong> to this computer each time the card is mounted. Both on to begin with.</p></li><li><p><strong>MIDI</strong>: <strong>MIDI in</strong> (the keyboard Overlook listens to), <strong>follow the Tonverk</strong> (pick the Tonverk by itself when it's connected), and <strong>▶ starts the Tonverk</strong>.</p></li><li><p><strong>MIDI import maps</strong>: the drum maps you've saved, to rename or delete.</p></li><li><p><strong>Display</strong>: <strong>help text</strong>, <strong>hover help</strong>, <strong>status line</strong> (grey, white, green or blue, so its messages stand out), <strong>opens on</strong>, and <strong>Reset layout</strong>. <strong>View › Bigger Text</strong> (⌘+) goes up to 150%; <strong>Smaller Text</strong> (⌘-) and <strong>Actual Size</strong> (⌘0) are beside it.</p></li><li><p><strong>Recording</strong>: <strong>record from</strong>, and <strong>timing offset</strong> with <strong>Calibrate…</strong>, if notes you record land late (Bluetooth headphones, an audio interface).</p></li></ul>
+<h3>▶ starts the Tonverk</h3>
+<p>With <strong>▶ starts the Tonverk</strong> on, Overlook's ▶ and ■ start and stop the Tonverk too, over USB, with Overlook's clock. The Tonverk plays its own pattern. On the Tonverk, turn on <strong>SETTINGS › MIDI CONFIG › SYNC › TRANSPORT RECEIVE</strong>, and set <strong>PORT CONFIG › INPUT FROM</strong> to <strong>USB</strong>. With <strong>CLOCK RECEIVE</strong> on too, it plays at Overlook's tempo; off, at its own, so set both the same. The Tonverk keeps these with each project; Send…'s <strong>Ready to play live</strong> tick turns both on in the project it writes. To have the Tonverk play your Overlook project's tracks instead, see <a href="#ch-25">chapter 25</a>.</p>
+<p><strong>Next:</strong> <a href="#ch-23">chapter 23</a>, Euclidean patterns.</p>
+<hr>
+<h2 id="ch-23">23. Euclidean patterns</h2>
+<p><strong>What you'll end up with:</strong> a pad's trigs spread evenly over its steps by two pulse generators, placed exactly as the Analog Four's Euclidean mode places them, and a few variations of it to chain into a song.</p>
+<p><strong>What you need:</strong> a drum set with a sound on the pad you want the trigs on (<a href="overlook-manual-basics.html#ch-4">chapter 4</a> or <a href="overlook-manual-everyday.html#ch-7">7</a>), open on its pattern. It works the same on an instrument's trigs.</p>
+<ol><li><p>Click the pad you want the trigs on: the kick, say.</p></li><li><p>Click <strong>Euclidean</strong>, on the Sequencer bar above the steps.</p>
+<p><strong>You should see:</strong> <strong>EUCLIDEAN</strong> and seven knobs above the steps, and the button lit. No trigs yet: it starts with <strong>PL1</strong> and <strong>PL2</strong> at 0, as the A4 does. The pad's own pattern is put aside, not lost (step 6).</p></li><li><p>Press <strong>▶</strong> (or Space) and leave it playing. Every turn of a knob moves the trigs at once, so you hear each change on the next time round.</p></li><li><p>Drag <strong>PL1</strong> up to <strong>4</strong>.</p>
+<p><strong>You should see:</strong> four trigs, on steps 1, 5, 9 and 13. The status line says <em>Euclidean: PL1 4 over 16 steps: 4 trigs in the pattern</em>.</p></li><li><p>Drag <strong>RO1</strong> up to <strong>+2</strong>.</p>
+<p><strong>You should see:</strong> the four trigs moved two steps later, onto 3, 7, 11 and 15.</p></li></ol>
+<p>To turn a knob, drag it up or down, or click it and use the arrow keys. A click without moving lets you type a value. ⌥-click (Alt-click on Windows) puts it back where a Euclidean starts. <strong>OP</strong> steps through its four choices with a click (Shift-click for the one before).</p>
+<p>The knobs, in the A4's order:</p>
+<ul><li><p><strong>PL1</strong> and <strong>PL2</strong>: how many trigs each of the two pulse generators places, spread as evenly as they go.</p></li><li><p><strong>LEN</strong>: how many steps they spread over. Shorter than the pattern, it repeats to the end, as a short track loops on the Tonverk.</p></li><li><p><strong>RO1</strong> and <strong>RO2</strong>: move one generator's trigs later (or earlier, below 0).</p></li><li><p><strong>TRO</strong>: moves every trig, both generators' together.</p></li><li><p><strong>OP</strong>: how the two generators make the pattern. <strong>OR</strong>: every trig from either. <strong>XOR</strong>: either's, but not where both land. <strong>AND</strong>: only where both land. <strong>SUB</strong>: generator 1's, except where generator 2 lands too.</p></li></ul>
+<img alt="The open hat's Euclidean: PL1 3 XOR PL2 5" src="assets/manual/euclid-seq.jpg" width="911" height="310" loading="lazy">
+<p>A trig already on a step the Euclidean picks stays as it is, with its slice and settings. A kept trig (<strong>K</strong>, <a href="#ch-16">chapter 16</a>) stays where it is. On a sliced pad, a new trig plays the loop's slice for that step.</p>
+<h3>Two patterns on each pad</h3>
+<p>Each pad keeps two patterns, as the Analog Four and the Analog Rytm do: its normal one and its Euclidean one.</p>
+<ol start="6"><li><p>Click <strong>Euclidean</strong> again.</p>
+<p><strong>You should see:</strong> the pad's normal pattern back, and the knobs gone. The Euclidean keeps its trigs and its knobs for next time.</p></li><li><p>Click <strong>Euclidean</strong> once more.</p>
+<p><strong>You should see:</strong> the Euclidean pattern back, as you left it.</p></li></ol>
+<p>To change the Euclidean's trigs by hand, click <strong>Make normal</strong>, beside <strong>EUCLIDEAN</strong> above the knobs (or Shift-click <strong>Euclidean</strong>). Its trigs become the pad's normal pattern, and the Euclidean keeps a copy. ⌘Z (Ctrl+Z on Windows) brings back the normal pattern they replaced.</p>
+<h3>A run of variations</h3>
+<ol start="8"><li><p>Click <strong>Duplicate</strong>, on the Sequencer bar.</p>
+<p><strong>You should see:</strong> <em>A02 is a copy of A01</em>, with the same trigs and the same knobs.</p></li><li><p>Turn <strong>RO1</strong> or <strong>TRO</strong> a step.</p></li><li><p>Click <strong>Duplicate</strong> again, and turn it another step. Repeat as often as you like.</p></li></ol>
+<p><strong>A/B</strong>, beside <strong>Duplicate</strong>, goes back to the pattern you were on and again to return; while playing it switches when the pattern comes round, so you hear the two in time.</p>
+<h3>On the Tonverk</h3>
+<p>What the Euclidean makes are ordinary trigs. What goes to the Tonverk, the MPC or the Digitakt is the pattern showing, and the box plays it with nothing hidden. The knob settings are Overlook's own, kept with the pattern so you can turn them again; none of them goes to the card.</p>
+<p><strong>Next:</strong> <a href="#ch-24">chapter 24</a> puts a melody on an instrument's steps, and plays it on the Euclidean's trigs if you like.</p>
+<hr>
+<h2 id="ch-24">24. Melody ideas</h2>
+<p><strong>What you'll end up with:</strong> a melody on an instrument's steps, in a key and scale over a few chord changes, phrased as a call and an answer, to keep, roll again, or change by hand.</p>
+<p><strong>What you need:</strong> an instrument (<a href="overlook-manual-everyday.html#ch-10">chapter 10</a>), open on its pattern. <strong>Melody</strong> shows on the Sequencer bar only for an instrument.</p>
+<ol><li><p>Click <strong>Melody</strong>, on the Sequencer bar above the steps.</p>
+<p><strong>You should see:</strong> <strong>MELODY</strong> and its knobs above the steps, the button lit, and notes on the steps. The status line names the idea, the key and scale, the chords and how many notes: <em>Melody on: idea 1 · A aeolian (minor) · POP …</em> to begin with, unless the instrument's chord settings already name a key.</p>
+<img alt="A melody idea on an instrument" src="assets/manual/melody-seq.jpg" width="911" height="310" loading="lazy"></li><li><p>Press <strong>▶</strong> (or Space) and leave it playing. Every turn of a knob rewrites the notes at once.</p></li><li><p>Turn <strong>IDEA</strong> up a step.</p>
+<p><strong>You should see:</strong> a different melody. Every number is a different idea, the way every preset is a different sound.</p></li><li><p>Click <strong>New idea</strong> for one picked at random.</p></li></ol>
+<p>The other knobs shape the idea you're on, without changing it for another:</p>
+<ul><li><p><strong>KEY</strong>: the key's root note.</p></li><li><p><strong>SCALE</strong>: the scale its notes come from, the Tonverk's own scales: minor, minor pentatonic, blues, Dorian, harmonic minor, Phrygian, major, major pentatonic, Mixolydian, Lydian.</p></li><li><p><strong>CHORDS</strong>: the chord changes under it, a chord a bar. <strong>ONE</strong> stays on the key's chord, <strong>TWO</strong> goes to the fourth and back, <strong>POP</strong>, <strong>SOUL</strong> and <strong>DRIFT</strong> go round four. The held notes land on the chord's notes.</p></li><li><p><strong>DENS</strong>: how many notes, how long they're held, and how busy the runs between them are.</p></li><li><p><strong>REG</strong>: how high it sits, the key's root from C2 to C4.</p></li><li><p><strong>CALL</strong>: more leaves more room between the call and its answer, and now and then no answer at all: room for something else.</p></li></ul>
+<p>The knobs turn as the Euclidean's do (<a href="#ch-23">chapter 23</a>): drag, arrow keys, or click and type. <strong>KEY</strong>, <strong>SCALE</strong> and <strong>CHORDS</strong> step through their choices with a click.</p>
+<ol start="5"><li><p>When you like it, click <strong>Melody</strong> again.</p>
+<p><strong>You should see:</strong> the knobs gone and the notes still there: <em>Melody closed: its notes stay as ordinary trigs, to change by hand</em>.</p></li></ol>
+<p>Kept trigs (<strong>K</strong>) stay as they are while you turn the knobs, so you can keep the notes you like and roll the rest. ⌘Z (Ctrl+Z on Windows) undoes every turn.</p>
+<h3>With the Euclidean</h3>
+<p>Open <strong>Euclidean</strong> on the same instrument too (<a href="#ch-23">chapter 23</a>). The Euclidean picks when a note plays, and the melody picks which note. Turn <strong>PL1</strong> and the rhythm changes; turn <strong>IDEA</strong> and the notes do.</p>
+<img alt="The melody on the Euclidean's steps" src="assets/manual/melody-euclid-seq.jpg" width="911" height="439" loading="lazy">
+<h3>On the Tonverk</h3>
+<p>The notes are ordinary trigs. Send the project (<a href="overlook-manual-everyday.html#ch-8">chapter 8</a>) and the Tonverk plays exactly what you heard. The knob settings stay in Overlook; nothing of them goes to the card.</p>
+<p><strong>Next:</strong> <a href="#ch-25">chapter 25</a> plays your project on the Tonverk's own sounds, live.</p>
+<hr>
+<h2 id="ch-25">25. Playing a project live on the Tonverk</h2>
+<p><strong>What you'll end up with:</strong> the Tonverk playing tracks of your Overlook project on its own sounds and effects, in step with Overlook, while you edit; and, if you want, those tracks recorded into a pattern on the Tonverk, with no disk mode.</p>
+<p><strong>What you need:</strong></p>
+<ul><li><p>An Overlook project with an instrument or a drum set on a track (<a href="overlook-manual-everyday.html#ch-8">chapter 8</a>).</p></li><li><p>The Tonverk connected to the computer by USB, out of disk mode.</p></li></ul>
+<p>The Tonverk plays each track with the sound on its own track of the pattern it's on. So first it needs the project's sounds, in a pattern with no trigs of its own: otherwise it plays its own trigs as well as Overlook's.</p>
+<h3>Once: put the sounds on the Tonverk</h3>
+<ol><li><p>Send the project to the card (<a href="overlook-manual-everyday.html#ch-8">chapter 8</a>, steps 11 to 15). On the Send page, tick <strong>Ready to play live from Overlook: CLOCK and TRANSPORT RECEIVE on</strong>.</p></li><li><p>On the Tonverk, load the project.</p></li><li><p>Copy pattern <strong>A01</strong> to an empty pattern and clear its trigs. As the Tonverk's manual describes it (10.10.4): with A01 the active pattern and GRID RECORDING off, press <strong>[FUNC] + [RECORD]</strong> to copy it, select an empty pattern (<strong>[PTN]</strong> + its <strong>[TRIG]</strong> key), press <strong>[FUNC] + [STOP]</strong> to paste, then <strong>[FUNC] + [PLAY]</strong> and <strong>[YES]</strong> to clear all its trigs. The sounds stay.</p></li><li><p>Press <strong>[SETTINGS]</strong> and open <strong>MIDI CONFIG</strong>. In <strong>PORT CONFIG</strong>, turn <strong>RECEIVE NOTES</strong> on and set <strong>INPUT FROM</strong> to include USB. In <strong>CHANNELS</strong>, set <strong>TRACK 1</strong> to <strong>8</strong> on channels <strong>1</strong> to <strong>8</strong>. If you didn't tick <strong>Ready to play live</strong> in step 1, turn <strong>CLOCK RECEIVE</strong> and <strong>TRANSPORT RECEIVE</strong> on in <strong>SYNC</strong> too.</p></li><li><p>Press <strong>[FUNC] + [SETTINGS]</strong> to save the project.</p></li></ol>
+<h3>Play it</h3>
+<ol start="6"><li><p>In Overlook, on the Project screen, click <strong>Tonverk…</strong>, at the top right.</p>
+<p><strong>You should see:</strong> <strong>Play on the Tonverk</strong>, saying <em>The Tonverk is connected</em>, and a tick box for each track that has something on it.</p></li><li><p>Tick the tracks the Tonverk should play, and click <strong>OK</strong>.</p>
+<p><strong>You should see:</strong> <em>The Tonverk plays 2 tracks of this project itself: press ▶ to hear them</em>.</p></li><li><p>Press <strong>▶</strong>.</p>
+<p><strong>You should hear:</strong> the ticked tracks on the Tonverk, with its effects, in time with Overlook. Overlook leaves those tracks out of its own sound and plays the rest. The Tonverk starts and stops with Overlook, at Overlook's tempo.</p></li><li><p>Click a ticked track's cell, then <strong>Edit pattern</strong>, and press Space.</p>
+<p><strong>You should hear:</strong> the same, live as you edit: a trig you place is heard on the Tonverk the next time that step comes round.</p></li></ol>
+<p>To hand a track back to Overlook, untick it in <strong>Tonverk…</strong>. With nothing ticked, Overlook plays every track again.</p>
+<h3>Keep what it plays, as trigs on the Tonverk</h3>
+<ol start="10"><li><p>Press <strong>▶</strong> in Overlook.</p></li><li><p>On the Tonverk, hold <strong>[RECORD]</strong> and press <strong>[PLAY]</strong>.</p></li><li><p>After one time round, press <strong>[PLAY]</strong> on the Tonverk to stop recording, then <strong>■</strong> in Overlook.</p></li><li><p>Press <strong>[FUNC] + [SETTINGS]</strong> to save the project.</p></li></ol>
+<p>The notes, their velocities and their lengths are recorded, each on its step. Knob locks (TUNE, the filter and the rest) aren't: Send… takes those to the card.</p>
+<h3>If it doesn't look like that</h3>
+<ul><li><p><strong><em>The Tonverk isn't connected over USB (or it's in disk mode)</em>.</strong> Check the cable, eject the card and leave disk mode. What you tick is kept, and plays once the Tonverk is connected.</p></li><li><p><strong>The Tonverk plays its own trigs as well.</strong> It's on a pattern with trigs: go to the empty pattern from step 3.</p></li><li><p><strong>The Tonverk plays, but not in time, or doesn't start.</strong> Check <strong>CLOCK RECEIVE</strong> and <strong>TRANSPORT RECEIVE</strong> in step 4.</p></li><li><p><strong>Nothing is recorded.</strong> Check <strong>RECEIVE NOTES</strong> and <strong>CHANNELS</strong> in step 4.</p></li></ul>
+<p><strong>Next:</strong> the Analog Four plays a project the same way (<a href="overlook-manual-analog-four.html#ch-34">chapter 34</a>).</p>
+<hr>
+
+<div class="pager"><a class="prev" href="overlook-manual-everyday.html">← Part 2: Everyday jobs</a><a class="home" href="overlook-manual.html">Contents</a><a class="next" href="overlook-manual-digitakt.html">Part 4: The Digitakt →</a></div>
+<div class="about-overlook"><p><strong>Overlook</strong> is a Mac and Windows app for the Elektron Tonverk,
+the Akai MPC, the original Digitakt and the Analog Four. Runs on the computer you already have: any Mac from 2015 on
+(macOS 11 Big Sur or later, Intel or Apple silicon), and Windows 10 or 11.
+<a href="overlook.html">What it does, and the price</a></p></div>
+</main>
+
+<div class="divider"></div>
+
+<p class="disclaimer">Overlook is an independent app and isn't affiliated with or endorsed by Elektron or Akai Professional.</p>
+
+<!-- FOOTER -->
+<footer>
+<div class="footer-logo">BRKBEATS</div>
+<p>Built by an independent developer in Austin, Texas.</p>
+<p style="margin-top:8px;">
+<a href="mailto:support@brkbeats.dev">support@brkbeats.dev</a>
+</p>
+<p style="margin-top: 14px; font-size: 13px; word-spacing: 6px;">
+<a href="/refund.html">Refund Policy</a> |
+<a href="/privacy.html">Privacy Policy</a> |
+<a href="/terms.html">Terms of Service</a>
+</p>
+<p style="margin-top:20px; font-size:12px;">© 2026 Brkbeats. All rights reserved.</p>
+</footer>
+
+  <!-- Cloudflare Web Analytics: cookieless page counts, no personal data -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6b745f9adb434fdb9da7a3e9d561f4b3"}'></script>
+</body>
+</html>

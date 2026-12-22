@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Overlook manual: Reference – Brkbeats</title>
+<meta name="description" content="Overlook reference: the Tonverk&#x27;s and the Digitakt&#x27;s limits, the files Overlook works with, where things are kept, keys and clicks, Mac and Windows, and what to do when something goes wrong." />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Brkbeats" />
+<meta property="og:title" content="Overlook manual: Reference" />
+<meta property="og:description" content="Overlook reference: the Tonverk&#x27;s and the Digitakt&#x27;s limits, the files Overlook works with, where things are kept, keys and clicks, Mac and Windows, and what to do when something goes wrong." />
+<meta property="og:url" content="https://www.brkbeats.dev/overlook-manual-reference.html" />
+<meta property="og:image" content="https://www.brkbeats.dev/assets/og/overlook.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=Space+Mono&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/style.css?v=6" />
+<style>
+.manual { max-width: 760px; margin: 0 auto; padding: 40px 24px 80px; }
+.manual h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 4vw, 42px); line-height: 1.15;
+  letter-spacing: -0.02em; margin: 24px 0 14px; }
+.manual h2 { font-family: 'Space Grotesk', sans-serif; font-size: 26px; line-height: 1.25; margin: 72px 0 16px;
+  padding-top: 32px; border-top: 1px solid var(--border); }
+.manual h3 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; color: var(--accent); margin: 36px 0 10px; }
+.manual p, .manual li { color: #cfcfcf; font-size: 16px; line-height: 1.7; }
+.manual p { margin: 0 0 14px; }
+.manual strong { color: var(--text); }
+.manual a { color: var(--accent); }
+.manual ol, .manual ul { padding-left: 26px; margin: 0 0 16px; }
+.manual li { margin: 8px 0; }
+.manual li > p { margin: 8px 0; }
+.manual code { font-family: var(--mono); font-size: 13.5px; background: var(--card); padding: 1px 5px; border-radius: 4px; }
+.manual pre { background: var(--card); padding: 12px 16px; border-radius: 8px; overflow-x: auto; }
+.manual pre code { background: none; padding: 0; }
+.manual img { display: block; max-width: 100%; height: auto; margin: 14px 0 18px; border-radius: 8px;
+  border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.5); }
+.manual table { border-collapse: collapse; margin: 14px 0 20px; width: 100%; font-size: 15px; }
+.manual th, .manual td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top;
+  color: #cfcfcf; }
+.manual th { background: var(--card); color: var(--text); font-family: 'Space Grotesk', sans-serif; font-weight: 600; }
+.manual blockquote { margin: 18px 0; padding: 10px 18px; border-left: 3px solid var(--accent); background: var(--surface);
+  border-radius: 0 8px 8px 0; }
+.manual blockquote p { margin: 6px 0; }
+.manual hr { display: none; }
+.draft-note { border: 1px solid var(--accent-dim); background: rgba(255,140,0,0.06); border-radius: 10px;
+  padding: 16px 20px; margin: 8px 0 28px; }
+.draft-note p { margin: 0 0 8px; color: var(--text); }
+.draft-note p:last-child { margin-bottom: 0; }
+.manual .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent); margin: 0; }
+.manual h1.part { margin: 96px 0 10px; padding-top: 36px; border-top: 2px solid var(--accent-dim); }
+.manual h1.part + p { color: var(--muted); }
+.toc { border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; margin: 8px 0 28px; background: var(--surface); }
+.toc h2 { margin: 0 0 10px; padding: 0; border: none; font-size: 18px; }
+.toc p { margin: 14px 0 4px; color: var(--text); font-family: 'Space Grotesk', sans-serif; font-weight: 600; }
+.toc ul { list-style: none; padding-left: 0; margin: 0; columns: 2; column-gap: 28px; }
+.toc li { margin: 3px 0; font-size: 15px; line-height: 1.45; break-inside: avoid; }
+.toc a { text-decoration: none; }
+.manual h1, .manual h2, .manual h3 { scroll-margin-top: 80px; }
+.manual h1.part-title { margin: 14px 0 14px; }
+.manual .eyebrow a { color: var(--accent); text-decoration: none; }
+.toc.part-toc ul { columns: 1; }
+.pager { display: flex; justify-content: space-between; gap: 16px; margin: 72px 0 0; padding-top: 24px;
+  border-top: 1px solid var(--border); font-family: 'Space Grotesk', sans-serif; font-size: 15px; }
+.pager a { text-decoration: none; }
+.pager .next { text-align: right; margin-left: auto; }
+.pager .home { text-align: center; }
+.about-overlook { margin: 40px 0 0; padding: 16px 20px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface); }
+.about-overlook p { margin: 0; font-size: 15px; }
+@media (max-width: 600px) { .toc ul { columns: 1; } }
+@media (max-width: 600px) { .manual { padding: 24px 16px 60px; } .manual table { font-size: 14px; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+<a class="nav-logo" href="/">BRKBEATS</a>
+<div class="nav-links">
+<a class="nav-link" href="/#products">All Products</a>
+</div>
+<a class="nav-buy" href="overlook.html">Overlook</a>
+</nav>
+
+<main class="manual">
+<p class="eyebrow"><a href="overlook-manual.html">Overlook manual</a> · draft, for Overlook 0.9.5</p>
+<h1 class="part-title" id="reference">Reference</h1>
+<p>Look things up here when you need them. Nothing in it is needed to start.</p>
+<div class="toc part-toc" role="navigation" aria-label="In this part"><h2>In this part</h2><ul><li><a href="overlook-manual-reference.html#the-tonverk-s-limits">The Tonverk's limits</a></li><li><a href="overlook-manual-reference.html#the-digitakt-s-limits">The Digitakt's limits</a></li><li><a href="overlook-manual-reference.html#files-overlook-works-with">Files Overlook works with</a></li><li><a href="overlook-manual-reference.html#where-things-are-kept">Where things are kept</a></li><li><a href="overlook-manual-reference.html#keys-and-clicks">Keys and clicks</a></li><li><a href="overlook-manual-reference.html#mac-and-windows">Mac and Windows</a></li><li><a href="overlook-manual-reference.html#when-something-goes-wrong">When something goes wrong</a></li><li><a href="overlook-manual-reference.html#support">Support</a></li></ul></div><h2 id="the-tonverk-s-limits">The Tonverk's limits</h2>
+<p>Worth knowing before you build something that won't fit. From Elektron's manual.</p>
+<table><tr><th></th><th></th></tr><tr><td>Sample slots in a project</td><td><strong>1,023</strong></td></tr><tr><td>Sample memory in a project</td><td><strong>4 GB</strong>. The Tonverk holds every sample as 32-bit stereo, whatever the file, so a smaller format saves room on the card but not in a project.</td></tr><tr><td>Longest sample</td><td><strong>45 minutes</strong></td></tr><tr><td>Shortest sample</td><td><strong>96 samples</strong></td></tr><tr><td>Velocity layers per pad or key zone</td><td><strong>128</strong></td></tr><tr><td>Wavetables in a project</td><td><strong>127</strong></td></tr><tr><td>Waves in a wavetable</td><td><strong>64</strong>. A bigger table is thinned to 64 evenly spaced waves.</td></tr><tr><td>Audio tracks</td><td><strong>8</strong>, tracks 1 to 8</td></tr><tr><td>Notes at once on a track</td><td><strong>8</strong></td></tr><tr><td>Pads on a Subtracks track</td><td><strong>8</strong>, played by the keys C to the C above</td></tr></table>
+<p>The bottom right of Overlook's window shows what a kit costs: its slices, the slots it takes of the 1,023, how its files are written, and how much of the project's sample memory it takes.</p>
+<h2 id="the-digitakt-s-limits">The Digitakt's limits</h2>
+<p>The original Digitakt's, from Elektron's manual.</p>
+<table><tr><th></th><th></th></tr><tr><td>Projects on the +Drive</td><td><strong>128</strong>, in slots 1 to 128</td></tr><tr><td>Patterns in a project</td><td><strong>128</strong>, A01 to H16</td></tr><tr><td>Songs in a project</td><td><strong>16</strong>, of up to <strong>99</strong> rows each</td></tr><tr><td>Sample slots in a project</td><td><strong>127</strong></td></tr><tr><td>Sample memory in a project</td><td><strong>64 MB</strong>, about 11 minutes</td></tr><tr><td>Sounds in a project's pool</td><td><strong>128</strong></td></tr><tr><td>Sounds in the +Drive's library</td><td><strong>2,048</strong>, banks A to H</td></tr><tr><td>Audio tracks</td><td><strong>8</strong>, plus 8 MIDI tracks</td></tr><tr><td>The +Drive</td><td><strong>1 GB</strong>, shared by the projects, the samples and the Sound library</td></tr></table>
+<p>Samples on the Digitakt are mono, 48 kHz, 16-bit. Overlook changes anything else to that on the way (<a href="overlook-manual-digitakt.html#ch-32">chapters 32</a> and <a href="overlook-manual-digitakt.html#ch-33">33</a>).</p>
+<h2 id="files-overlook-works-with">Files Overlook works with</h2>
+<p><strong>Audio it opens:</strong> WAV, AIFF, FLAC, CAF and MP3. A CAF holding AAC audio doesn't open: Apple Loops named <em>…_Optimized.caf</em> are those, and the Tonverk can't play them either. The list under the files says which ones in a folder can't be read. M4A doesn't open.</p>
+<p><strong>Audio it writes to the card:</strong> WAV (32-bit float, 24-bit or 16-bit) or FLAC, as you choose on the Send page or in Settings. A single file goes as it is, except MP3, CAF and AIFF-C, which become WAV.</p>
+<p><strong>The Tonverk's own files:</strong> drum sets (<em>.eldrum</em>), instruments (<em>.elmulti</em>) and wavetables open as they are, from the card or a folder.</p>
+<p><strong>From other samplers:</strong> SFZ, Decent Sampler, Logic's Sampler (EXS24), MPC programs (Keygroup and Drum), SoundFont (<em>.sf2</em>), and Ableton Live (Sampler, Simpler and Impulse presets, Drum and Instrument Racks, Live Sets and Live Packs). See <a href="overlook-manual-further.html#ch-20">chapter 20</a>.</p>
+<p><strong>From the MPC:</strong> a WAV chopped on the MPC opens already cut where you chopped it. It's in the MPC project's folder, <em>My Projects › &lt;project name&gt;_[ProjectData]</em>.</p>
+<p><strong>Wavetables from synths:</strong> Serum, Vital, WaveEdit, CarveToy and Arturia's Pigments tables open as they are, and MiniFreak V's <em>.raw</em> tables too.</p>
+<p><strong>MIDI files:</strong> <em>.mid</em>, in and out (<a href="overlook-manual-further.html#ch-21">chapter 21</a>).</p>
+<p><strong>Overlook's own:</strong> a drum set, instrument or wavetable is a document (<em>.ovlk</em>); a project is <em>.ovlkset</em>. Neither holds audio: a document's audio is copied into a folder beside it when you save, named after it (<em>First Kit Audio</em>).</p>
+<h2 id="where-things-are-kept">Where things are kept</h2>
+<table><tr><th></th><th>where</th></tr><tr><td>Your documents and projects</td><td><strong>Documents › Overlook</strong>, unless you choose another folder in Settings › Locations</td></tr><tr><td>Recordings from Row and Auto-sample</td><td><strong>Music › Overlook › Recordings</strong></td></tr><tr><td>A project on the card, backed up before Overlook writes into it</td><td><strong>Documents › Overlook › Tonverk Backups</strong></td></tr><tr><td>The copy of the card's projects, each time it's mounted</td><td><strong>Documents › Overlook › Tonverk Card</strong></td></tr><tr><td>A Digitakt project, backed up before Overlook changes or clears it</td><td><strong>Documents › Overlook › Digitakt Backups</strong></td></tr><tr><td>Samples taken off the Digitakt's +Drive with Remove…, ready for Put back…</td><td><strong>Documents › Overlook › Removed from the Digitakt</strong>, a folder for each time</td></tr><tr><td>An Analog Four Sound, saved before Overlook changes, moves or deletes it</td><td><strong>Documents › Overlook › Analog Four Backups</strong>, a folder for each time</td></tr><tr><td>The logs</td><td><strong>Help › Show Logs</strong> opens the folder</td></tr></table>
+<p>If your computer won't let Overlook write in Documents (some security software, or the Mac's privacy settings), these go in Overlook's own folder instead, and the status line says where.</p>
+<h2 id="keys-and-clicks">Keys and clicks</h2>
+<table><tr><th></th><th>Mac</th><th>Windows</th></tr><tr><td>Play and stop</td><td>Space</td><td>Space</td></tr><tr><td>Undo · redo (also <strong>Edit › Undo</strong> and <strong>Redo</strong>); in a pattern, the preview keeps playing</td><td>⌘Z · ⇧⌘Z</td><td>Ctrl+Z · Ctrl+Shift+Z</td></tr><tr><td>New · Open · Save · Save As</td><td>⌘N · ⌘O · ⌘S · ⇧⌘S</td><td>Ctrl+N · Ctrl+O · Ctrl+S · Ctrl+Shift+S</td></tr><tr><td>Drum set · Instrument · Wavetable · Project · Tonverk Card</td><td>⌘1 to ⌘5</td><td>Ctrl+1 to Ctrl+5</td></tr><tr><td>The Tonverk Card's Files tab</td><td>⌘6</td><td>Ctrl+6</td></tr><tr><td>The Digitakt's projects</td><td>⌘7</td><td>Ctrl+7</td></tr><tr><td>The Analog Four's Sounds</td><td>⌘8</td><td>Ctrl+8</td></tr><tr><td>Bigger text · smaller · actual size</td><td>⌘+ · ⌘- · ⌘0</td><td>Ctrl++ · Ctrl+- · Ctrl+0</td></tr><tr><td>Show or hide the file browser · the inspector</td><td>⌥⌘1 · ⌥⌘I</td><td>Ctrl+Alt+1 · Ctrl+Alt+I</td></tr><tr><td>Settings</td><td>⌘,</td><td>Ctrl+,</td></tr><tr><td>Back to the Project screen, from a pattern</td><td>Esc</td><td>Esc</td></tr><tr><td>Take off the selected trig</td><td>Delete or Backspace</td><td>Delete or Backspace</td></tr><tr><td>Take off a trig</td><td>Shift-click it</td><td>Shift-click it</td></tr><tr><td>Keep a trig (the shuffle, Rotate and Vary leave it alone)</td><td>K</td><td>K</td></tr><tr><td>Select more trigs</td><td>⌘-click</td><td>Ctrl-click</td></tr><tr><td>Copy · cut · paste trigs · a copy right after them</td><td>⌘C · ⌘X · ⌘V · ⌘D</td><td>Ctrl+C · Ctrl+X · Ctrl+V · Ctrl+D</td></tr><tr><td>Copy or move a track's cell on the Project screen</td><td>⌘C or ⌘X on it, ⌘V on another</td><td>Ctrl+C or Ctrl+X, Ctrl+V</td></tr><tr><td>On the pads: another pad · hear it · mute · solo</td><td>arrows · Space or Return · M · S</td><td>arrows · Space or Return · M · S</td></tr><tr><td>Move an instrument trig's note</td><td>↑ ↓, with ⇧ an octave</td><td>↑ ↓, with Shift an octave</td></tr><tr><td>Rotate the other way</td><td>⇧-click <strong>Rotate</strong></td><td>Shift-click <strong>Rotate</strong></td></tr><tr><td>Cut a slice in two, or take a cut away</td><td>⌥-click in the waveform</td><td>Alt-click in the waveform</td></tr></table>
+<h2 id="mac-and-windows">Mac and Windows</h2>
+<p>Overlook works the same on both, with these differences on Windows:</p>
+<ul><li><p><strong>Ctrl</strong> where the Mac has <strong>⌘</strong>, shown beside each menu item.</p></li><li><p><strong>Settings…</strong> is at the bottom of the <strong>File</strong> menu, and <strong>⚙</strong> in the toolbar opens it too. <strong>Edit</strong> has <strong>Undo</strong> and <strong>Redo</strong>.</p></li><li><p><strong>Explorer</strong> where the Mac says the Finder.</p></li><li><p><strong>Recording audio</strong> in Row and Auto-sample is Mac only for now: record in another app and open the WAV in Row. Recording what you play on a MIDI keyboard (<strong>●</strong>) works on both.</p></li><li><p><strong>Move to Trash</strong>, on the Tonverk Card screen, is Mac only for now: the card has no Recycle Bin on Windows, so it would delete for good.</p></li><li><p><strong>Apple Loops</strong> mostly don't open on Windows.</p></li><li><p>If OneDrive keeps your Documents, Overlook's folders go there too.</p></li></ul>
+<h2 id="when-something-goes-wrong">When something goes wrong</h2>
+<p><strong>No sound.</strong> Click <strong>Restart audio</strong>, at the bottom right. Overlook closes and opens again, and your work comes back with it, saved or not. It takes a few seconds.</p>
+<p><strong>The document says files are missing.</strong> They've moved. Click <strong>Locate…</strong> in the bar that says so, and pick one of them where it is now: the others are looked for in that folder and the folders inside it.</p>
+<p><strong>"Nothing was written: … isn't at …".</strong> Overlook won't send a kit whose samples it can't find: it would play silent on the Tonverk. The message names the file and where Overlook looked. If that's a drive that isn't plugged in, plug it in. If the file moved, use <strong>Locate…</strong>, then send again.</p>
+<p><strong>A sliced loop fades out, or a velocity you set plays quieter instead of picking a slice.</strong> <strong>velocity to vol</strong> is on. Turn it off on the <strong>Send…</strong> page, under <strong>How it's written</strong> (<a href="overlook-manual-everyday.html#ch-7">chapter 7</a>, step 3).</p>
+<p><strong>A wavetable plays octaves too high.</strong> Its name lost the <em>_wt</em> and size at the end. Open it in Overlook and send it from there, which names it right. A table from Serum, Vital or CarveToy copied onto the card by hand can do the same: send it from Overlook.</p>
+<p><strong>"…was saved by a Tonverk OS this app has not been checked against".</strong> The project comes from a newer Tonverk OS than this version of Overlook knows. Overlook writes nothing into it, and may not be able to read it, until an update of Overlook has been checked against that OS.</p>
+<p><strong>Files starting with ._ on the card.</strong> macOS leaves one beside every file copied in the Finder. They aren't samples, kits or projects. Overlook removes the ones it makes. To clear the rest, with the card mounted, run this in Terminal:</p>
+<pre><code>dot_clean -m /Volumes/Tonverk</code></pre>
+<p><strong>On Tonverk OS 1.4.0: samples go missing when a project loads, or a lock on one trig changes others on the same subtrack.</strong> Both are fixed in OS 1.4.1. Update the Tonverk.</p>
+<p><strong>Two Overlook windows.</strong> Only one runs at a time: opening Overlook again closes the one already open. Quit both, and open Overlook once.</p>
+<h2 id="support">Support</h2>
+<p><strong>Help › Email Support…</strong> starts an email to support@brkbeats.dev, with Overlook's version and your system in the subject. <strong>Help › Support Info…</strong> shows what helps an answer come first time (Overlook's version, your system, what's connected, the last lines of its logs): click <strong>Copy</strong> and paste it into the email. <strong>Help › Show Logs</strong> opens the folder of logs, in case they're asked for.</p>
+<p><strong>Activating.</strong> The first time Overlook opens, it asks for the licence key from your purchase email: paste it and click <strong>Activate</strong>. That step needs the internet; only a new activation does. A key activates on up to three of your computers.</p>
+<p><strong>Out of activations?</strong> Email support@brkbeats.dev with the details, and we'll look into resetting your key.</p>
+<p><strong>Updates:</strong> download a new version from the link in your purchase email. <strong>Help › Overlook on the Web</strong> has the news, and <strong>Help › Overlook on YouTube</strong> the videos.</p>
+<p><strong>Installing</strong> is in the Start Here guide that came with Overlook (<strong>Help › Start Here Guide</strong>).</p>
+<div class="pager"><a class="prev" href="overlook-manual-analog-four.html">← Part 5: The Analog Four</a><a class="home" href="overlook-manual.html">Contents</a></div>
+<div class="about-overlook"><p><strong>Overlook</strong> is a Mac and Windows app for the Elektron Tonverk,
+the Akai MPC, the original Digitakt and the Analog Four. Runs on the computer you already have: any Mac from 2015 on
+(macOS 11 Big Sur or later, Intel or Apple silicon), and Windows 10 or 11.
+<a href="overlook.html">What it does, and the price</a></p></div>
+</main>
+
+<div class="divider"></div>
+
+<p class="disclaimer">Overlook is an independent app and isn't affiliated with or endorsed by Elektron or Akai Professional.</p>
+
+<!-- FOOTER -->
+<footer>
+<div class="footer-logo">BRKBEATS</div>
+<p>Built by an independent developer in Austin, Texas.</p>
+<p style="margin-top:8px;">
+<a href="mailto:support@brkbeats.dev">support@brkbeats.dev</a>
+</p>
+<p style="margin-top: 14px; font-size: 13px; word-spacing: 6px;">
+<a href="/refund.html">Refund Policy</a> |
+<a href="/privacy.html">Privacy Policy</a> |
+<a href="/terms.html">Terms of Service</a>
+</p>
+<p style="margin-top:20px; font-size:12px;">© 2026 Brkbeats. All rights reserved.</p>
+</footer>
+
+  <!-- Cloudflare Web Analytics: cookieless page counts, no personal data -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6b745f9adb434fdb9da7a3e9d561f4b3"}'></script>
+</body>
+</html>

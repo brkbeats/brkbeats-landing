@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Overlook manual, Part 5: The Analog Four – Brkbeats</title>
+<meta name="description" content="Overlook with the Elektron Analog Four, over USB: a project played on the A4&#x27;s own sounds in step with Overlook, and the A4&#x27;s Sound library: banks, tags, packs sent into empty places, copies found, backups." />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Brkbeats" />
+<meta property="og:title" content="Overlook manual, Part 5: The Analog Four" />
+<meta property="og:description" content="Overlook with the Elektron Analog Four, over USB: a project played on the A4&#x27;s own sounds in step with Overlook, and the A4&#x27;s Sound library: banks, tags, packs sent into empty places, copies found, backups." />
+<meta property="og:url" content="https://www.brkbeats.dev/overlook-manual-analog-four.html" />
+<meta property="og:image" content="https://www.brkbeats.dev/assets/og/overlook.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=Space+Mono&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/style.css?v=6" />
+<style>
+.manual { max-width: 760px; margin: 0 auto; padding: 40px 24px 80px; }
+.manual h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 4vw, 42px); line-height: 1.15;
+  letter-spacing: -0.02em; margin: 24px 0 14px; }
+.manual h2 { font-family: 'Space Grotesk', sans-serif; font-size: 26px; line-height: 1.25; margin: 72px 0 16px;
+  padding-top: 32px; border-top: 1px solid var(--border); }
+.manual h3 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; color: var(--accent); margin: 36px 0 10px; }
+.manual p, .manual li { color: #cfcfcf; font-size: 16px; line-height: 1.7; }
+.manual p { margin: 0 0 14px; }
+.manual strong { color: var(--text); }
+.manual a { color: var(--accent); }
+.manual ol, .manual ul { padding-left: 26px; margin: 0 0 16px; }
+.manual li { margin: 8px 0; }
+.manual li > p { margin: 8px 0; }
+.manual code { font-family: var(--mono); font-size: 13.5px; background: var(--card); padding: 1px 5px; border-radius: 4px; }
+.manual pre { background: var(--card); padding: 12px 16px; border-radius: 8px; overflow-x: auto; }
+.manual pre code { background: none; padding: 0; }
+.manual img { display: block; max-width: 100%; height: auto; margin: 14px 0 18px; border-radius: 8px;
+  border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.5); }
+.manual table { border-collapse: collapse; margin: 14px 0 20px; width: 100%; font-size: 15px; }
+.manual th, .manual td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top;
+  color: #cfcfcf; }
+.manual th { background: var(--card); color: var(--text); font-family: 'Space Grotesk', sans-serif; font-weight: 600; }
+.manual blockquote { margin: 18px 0; padding: 10px 18px; border-left: 3px solid var(--accent); background: var(--surface);
+  border-radius: 0 8px 8px 0; }
+.manual blockquote p { margin: 6px 0; }
+.manual hr { display: none; }
+.draft-note { border: 1px solid var(--accent-dim); background: rgba(255,140,0,0.06); border-radius: 10px;
+  padding: 16px 20px; margin: 8px 0 28px; }
+.draft-note p { margin: 0 0 8px; color: var(--text); }
+.draft-note p:last-child { margin-bottom: 0; }
+.manual .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent); margin: 0; }
+.manual h1.part { margin: 96px 0 10px; padding-top: 36px; border-top: 2px solid var(--accent-dim); }
+.manual h1.part + p { color: var(--muted); }
+.toc { border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; margin: 8px 0 28px; background: var(--surface); }
+.toc h2 { margin: 0 0 10px; padding: 0; border: none; font-size: 18px; }
+.toc p { margin: 14px 0 4px; color: var(--text); font-family: 'Space Grotesk', sans-serif; font-weight: 600; }
+.toc ul { list-style: none; padding-left: 0; margin: 0; columns: 2; column-gap: 28px; }
+.toc li { margin: 3px 0; font-size: 15px; line-height: 1.45; break-inside: avoid; }
+.toc a { text-decoration: none; }
+.manual h1, .manual h2, .manual h3 { scroll-margin-top: 80px; }
+.manual h1.part-title { margin: 14px 0 14px; }
+.manual .eyebrow a { color: var(--accent); text-decoration: none; }
+.toc.part-toc ul { columns: 1; }
+.pager { display: flex; justify-content: space-between; gap: 16px; margin: 72px 0 0; padding-top: 24px;
+  border-top: 1px solid var(--border); font-family: 'Space Grotesk', sans-serif; font-size: 15px; }
+.pager a { text-decoration: none; }
+.pager .next { text-align: right; margin-left: auto; }
+.pager .home { text-align: center; }
+.about-overlook { margin: 40px 0 0; padding: 16px 20px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface); }
+.about-overlook p { margin: 0; font-size: 15px; }
+@media (max-width: 600px) { .toc ul { columns: 1; } }
+@media (max-width: 600px) { .manual { padding: 24px 16px 60px; } .manual table { font-size: 14px; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+<a class="nav-logo" href="/">BRKBEATS</a>
+<div class="nav-links">
+<a class="nav-link" href="/#products">All Products</a>
+</div>
+<a class="nav-buy" href="overlook.html">Overlook</a>
+</nav>
+
+<main class="manual">
+<p class="eyebrow"><a href="overlook-manual.html">Overlook manual</a> · draft, for Overlook 0.9.5</p>
+<h1 class="part-title" id="part-5">Part 5: The Analog Four</h1>
+<p>Overlook plays a project on the Analog Four's own sounds, and keeps the A4's Sound library in order. Both work over USB while the A4 keeps running. Tested on OS 1.56.</p>
+<hr>
+<div class="toc part-toc" role="navigation" aria-label="In this part"><h2>In this part</h2><ul><li><a href="overlook-manual-analog-four.html#ch-34">34. Playing a project on the A4</a></li><li><a href="overlook-manual-analog-four.html#ch-35">35. The A4's Sound library</a></li></ul></div><h2 id="ch-34">34. Playing a project on the A4</h2>
+<p><strong>What you'll end up with:</strong> the Analog Four playing instruments and drum pads of your Overlook project on its own Sounds, in step with Overlook, while you edit; and, if you want, an A4 pattern recorded from them.</p>
+<p><strong>What you need:</strong></p>
+<ul><li><p>An Overlook project with an instrument or a drum set on a track (<a href="overlook-manual-everyday.html#ch-8">chapter 8</a>).</p></li><li><p>The Analog Four connected to the computer by USB, with a Sound you like on each A4 track you'll use.</p></li><li><p>Elektron Transfer quit, if it's open, so the two apps don't talk to the A4 at once.</p></li></ul>
+<h3>Once: the A4's MIDI settings</h3>
+<ol><li><p>On the A4, press <strong>[FUNCTION] + [KEYBOARD C2]</strong> (GLOBAL) and open <strong>MIDI CONFIG</strong>.</p></li><li><p>In <strong>SYNC</strong>, turn <strong>CLOCK RECEIVE</strong> and <strong>TRANSPORT RECEIVE</strong> on.</p></li><li><p>In <strong>PORT CONFIG</strong>, set <strong>INPUT FROM</strong> to <strong>USB</strong> (<strong>MIDI+USB</strong> only if nothing on the MIDI cable sends a clock) and turn <strong>RECEIVE NOTES</strong> on. To record, tick <strong>LIVE REC ON TRACK CHANNEL</strong> too.</p></li><li><p>In <strong>CHANNELS</strong>, set <strong>TRACK 1</strong> to <strong>4</strong> on channels <strong>1</strong> to <strong>4</strong>.</p></li></ol>
+<h3>Play it</h3>
+<ol start="5"><li><p>In Overlook, on the Project screen, click <strong>A4…</strong>, at the top right.</p>
+<p><strong>You should see:</strong> <strong>Play on the A4</strong>, saying <em>The Analog Four is connected</em>, and a row for each instrument and each drum pad that has a sound, each set to <strong>Overlook</strong>.</p></li><li><p>For each part the A4 should play, pick an A4 track: <strong>A4 track 1</strong> to <strong>A4 track 4</strong>. Click <strong>OK</strong>.</p>
+<p><strong>You should see:</strong> <em>The A4 plays 2 parts of this project: press ▶ to hear them</em>.</p></li><li><p>Press <strong>▶</strong>.</p>
+<p><strong>You should hear:</strong> those parts on the A4, in time with Overlook, which leaves them out of its own sound and plays the rest. The A4 starts and stops with Overlook, at Overlook's tempo.</p></li><li><p>Click one of those tracks' cells, then <strong>Edit pattern</strong>, and press Space.</p>
+<p><strong>You should hear:</strong> the same, live as you edit.</p></li></ol>
+<p>An A4 track plays one note at a time unless its Sound is set up for more (<strong>POLY CONFIG</strong> on the A4), so a chord plays its top note. To hand a part back, set it to <strong>Overlook</strong> in <strong>A4…</strong>.</p>
+<h3>Keep what it plays, as an A4 pattern</h3>
+<ol start="9"><li><p>On the A4, check the track's <strong>EUC</strong> is off (NOTE menu, page 2). While it's on, the A4 takes no trigs, recorded or by hand.</p></li><li><p>Pick an empty pattern on the A4.</p></li><li><p>Press <strong>▶</strong> in Overlook.</p></li><li><p>On the A4, hold <strong>[RECORD]</strong> and press <strong>[PLAY]</strong>. Press <strong>[PLAY]</strong> twice to switch <strong>QUANTIZE LIVE REC</strong> on or off: on, what it records lands on the steps.</p></li><li><p>After one time round, press <strong>[PLAY]</strong> on the A4 to stop recording, then <strong>■</strong> in Overlook.</p></li><li><p>On the A4, save the project: <strong>GLOBAL › PROJECT › SAVE PROJECT</strong>.</p></li></ol>
+<h3>If it doesn't look like that</h3>
+<ul><li><p><strong><em>The Analog Four isn't connected over USB</em>.</strong> Check the cable and that the A4 is switched on, and quit Transfer. What you pick is kept, and plays once the A4 is connected.</p></li><li><p><strong>The A4 plays, but not in time, or doesn't start.</strong> Check <strong>CLOCK RECEIVE</strong> and <strong>TRANSPORT RECEIVE</strong> (step 2).</p></li><li><p><strong>Nothing is recorded.</strong> Check <strong>LIVE REC ON TRACK CHANNEL</strong> (step 3) and <strong>EUC</strong> (step 9).</p></li></ul>
+<p><strong>Next:</strong> <a href="#ch-35">chapter 35</a>, the A4's Sounds.</p>
+<hr>
+<h2 id="ch-35">35. The A4's Sound library</h2>
+<p><strong>What you'll end up with:</strong> the A4's sixteen Sound banks on screen with their tags; Sound packs sent into empty places, with nothing on the A4 written over; and the library tidied: tags on many Sounds at once, copies found and deleted, Sounds moved, gaps closed. Every Sound is saved on your computer before it's changed or deleted.</p>
+<p><strong>What you need:</strong> the Analog Four connected by USB and switched on, and Elektron Transfer quit.</p>
+<h3>See what's on the A4</h3>
+<ol><li><p>Choose <strong>View › Analog Four Sounds</strong> (⌘8, Ctrl+8 on Windows). Or click <strong>Sounds</strong>, beside <strong>Analog Four</strong>, on the Start window.</p>
+<p><strong>You should see:</strong> <strong>Analog Four Sounds</strong>, reading the A4's Sounds over USB, then how many Sounds there are, how many places are free, and the A4's OS. The banks <strong>A</strong> to <strong>P</strong> run down the side, each with how many Sounds it holds: <strong>factory</strong> (A and B, read only), <strong>empty</strong>, <strong>full</strong>, or how many places are free.</p></li><li><p>Click a bank.</p>
+<p><strong>You should see:</strong> its Sounds: the place (<em>C:001</em>), the name, the tags, and, if it's on the A4 more than once, where the others are. A Sound with a padlock is write protected, a factory one or one you've locked on the A4, and Overlook never changes it.</p></li></ol>
+<p><strong>Find by name or tag…</strong>, above the list, searches every bank at once.</p>
+<h3>Send Sound packs</h3>
+<ol start="3"><li><p>Click <strong>Add packs…</strong> and pick a pack's folder, a folder of packs, or a folder of <em>.afsnd</em> files.</p>
+<p><strong>You should see:</strong> the plan, before anything is sent: each pack, with how many of its Sounds go where (<em>32 Sounds → C:001–C:032</em>) and how many are on the A4 already. A Sound already on the A4 is the same Sound, however it's named or tagged.</p></li><li><p>Choose how they go:</p>
+<ul><li><p><strong>each pack on an empty bank</strong>: as Elektron advises for Transfer; a pack bigger than a bank carries on into the next empty one.</p></li><li><p><strong>one after another into free places</strong>: filling the gaps, carried on into the next bank when one fills.</p></li><li><p><strong>from bank</strong>: the first bank to use.</p></li><li><p><strong>leave out Sounds already on the A4</strong>: ticked to start with.</p></li></ul></li><li><p>To tag them on the way, click a pack to show its Sounds, tick them, and click <strong>Tag ticked Sounds</strong>. Only the Sounds on the A4 get the tags; the pack's files on your computer don't change.</p></li><li><p>Click <strong>Send</strong>, which says how many.</p>
+<p><strong>You should see:</strong> <em>32 Sounds sent to the Analog Four (C:001–C:032), each read back and checked.</em>, and the bank they went to.</p></li></ol>
+<h3>Tags on many Sounds at once</h3>
+<ol start="7"><li><p>Tick the Sounds (<strong>all shown</strong> ticks every one in the list), then click <strong>Tag</strong>.</p></li><li><p>Tick a tag to put it on every one of them, untick it to take it off. A dash leaves it as each one has it. <strong>also add what each name suggests</strong> adds KICK to a Sound called BD Deep, SNARE to SN Tight, and so on.</p></li><li><p>Click <strong>Apply</strong>.</p>
+<p><strong>You should see:</strong> <em>4 Sounds tagged on the Analog Four, each read back and checked.</em>, and the backup they were saved to first.</p></li></ol>
+<p>The A4's own Sound list shows the first two tags of each Sound.</p>
+<h3>Copies</h3>
+<ol start="10"><li><p>Click <strong>Copies</strong>, under the banks.</p>
+<p><strong>You should see:</strong> every Sound that's on the A4 more than once, whatever it's named or tagged: the one Overlook would keep first (a factory or padlocked one when there is one, otherwise the first), then its copies.</p></li><li><p>Tick the copies you don't want (<strong>all shown</strong> ticks the copies only, so one of each stays), then click <strong>Delete</strong>.</p></li></ol>
+<h3>Delete, move, close the gaps, back up</h3>
+<ul><li><p><strong>Delete</strong> asks first, then deletes the ticked Sounds. Each is saved to your computer first.</p></li><li><p><strong>Move to bank</strong> puts the ticked Sounds into the first free places of the bank you pick, in their order. Each is written there, read back, and only then cleared where it was.</p></li><li><p><strong>Close gaps in bank</strong> moves a bank's Sounds up into its empty places, keeping their order, so its free places are all at the end, where a pack or a Transfer drop fills them.</p></li><li><p><strong>Back up bank</strong> saves every Sound of the bank on your computer. It only reads the A4.</p></li><li><p><strong>Read again</strong> reads every Sound again, after you've changed things on the A4 itself.</p></li></ul>
+<h3>Where the backups are, and putting a Sound back</h3>
+<p>Every Sound Overlook changes, moves or deletes is saved first, in <strong>Documents › Overlook › Analog Four Backups</strong>, a folder for each time. They're Elektron Sound files (<em>.afsnd</em>): to put one back, click <strong>Add packs…</strong> and pick its folder, or drop it on the A4 in Transfer.</p>
+<h3>If it doesn't look like that</h3>
+<ul><li><p><strong><em>The Analog Four isn't connected</em>.</strong> Plug it into the computer by USB, switch it on, quit Transfer, then choose <strong>View › Analog Four Sounds</strong> again.</p></li><li><p><strong>A Sound can't be ticked.</strong> It's a factory Sound (banks A and B) or has the padlock.</p></li><li><p><strong><em>… don't fit … from bank …</em>.</strong> Pick the other way of placing them, an earlier bank, or remove a pack.</p></li></ul>
+<hr>
+
+<div class="pager"><a class="prev" href="overlook-manual-digitakt.html">← Part 4: The Digitakt</a><a class="home" href="overlook-manual.html">Contents</a><a class="next" href="overlook-manual-reference.html">Reference →</a></div>
+<div class="about-overlook"><p><strong>Overlook</strong> is a Mac and Windows app for the Elektron Tonverk,
+the Akai MPC, the original Digitakt and the Analog Four. Runs on the computer you already have: any Mac from 2015 on
+(macOS 11 Big Sur or later, Intel or Apple silicon), and Windows 10 or 11.
+<a href="overlook.html">What it does, and the price</a></p></div>
+</main>
+
+<div class="divider"></div>
+
+<p class="disclaimer">Overlook is an independent app and isn't affiliated with or endorsed by Elektron or Akai Professional.</p>
+
+<!-- FOOTER -->
+<footer>
+<div class="footer-logo">BRKBEATS</div>
+<p>Built by an independent developer in Austin, Texas.</p>
+<p style="margin-top:8px;">
+<a href="mailto:support@brkbeats.dev">support@brkbeats.dev</a>
+</p>
+<p style="margin-top: 14px; font-size: 13px; word-spacing: 6px;">
+<a href="/refund.html">Refund Policy</a> |
+<a href="/privacy.html">Privacy Policy</a> |
+<a href="/terms.html">Terms of Service</a>
+</p>
+<p style="margin-top:20px; font-size:12px;">© 2026 Brkbeats. All rights reserved.</p>
+</footer>
+
+  <!-- Cloudflare Web Analytics: cookieless page counts, no personal data -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6b745f9adb434fdb9da7a3e9d561f4b3"}'></script>
+</body>
+</html>

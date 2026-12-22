@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Overlook manual, Part 2: Everyday jobs – Brkbeats</title>
+<meta name="description" content="Everyday jobs in Overlook: slice a loop onto a pad, make a pattern, copy a pattern from one Tonverk project to another, make an instrument from a folder of samples, change a kit already on the card, find unused and missing samples, and send to an MPC." />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Brkbeats" />
+<meta property="og:title" content="Overlook manual, Part 2: Everyday jobs" />
+<meta property="og:description" content="Everyday jobs in Overlook: slice a loop onto a pad, make a pattern, copy a pattern from one Tonverk project to another, make an instrument from a folder of samples, change a kit already on the card, find unused and missing samples, and send to an MPC." />
+<meta property="og:url" content="https://www.brkbeats.dev/overlook-manual-everyday.html" />
+<meta property="og:image" content="https://www.brkbeats.dev/assets/og/overlook.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=Space+Mono&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/style.css?v=6" />
+<style>
+.manual { max-width: 760px; margin: 0 auto; padding: 40px 24px 80px; }
+.manual h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 4vw, 42px); line-height: 1.15;
+  letter-spacing: -0.02em; margin: 24px 0 14px; }
+.manual h2 { font-family: 'Space Grotesk', sans-serif; font-size: 26px; line-height: 1.25; margin: 72px 0 16px;
+  padding-top: 32px; border-top: 1px solid var(--border); }
+.manual h3 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; color: var(--accent); margin: 36px 0 10px; }
+.manual p, .manual li { color: #cfcfcf; font-size: 16px; line-height: 1.7; }
+.manual p { margin: 0 0 14px; }
+.manual strong { color: var(--text); }
+.manual a { color: var(--accent); }
+.manual ol, .manual ul { padding-left: 26px; margin: 0 0 16px; }
+.manual li { margin: 8px 0; }
+.manual li > p { margin: 8px 0; }
+.manual code { font-family: var(--mono); font-size: 13.5px; background: var(--card); padding: 1px 5px; border-radius: 4px; }
+.manual pre { background: var(--card); padding: 12px 16px; border-radius: 8px; overflow-x: auto; }
+.manual pre code { background: none; padding: 0; }
+.manual img { display: block; max-width: 100%; height: auto; margin: 14px 0 18px; border-radius: 8px;
+  border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.5); }
+.manual table { border-collapse: collapse; margin: 14px 0 20px; width: 100%; font-size: 15px; }
+.manual th, .manual td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top;
+  color: #cfcfcf; }
+.manual th { background: var(--card); color: var(--text); font-family: 'Space Grotesk', sans-serif; font-weight: 600; }
+.manual blockquote { margin: 18px 0; padding: 10px 18px; border-left: 3px solid var(--accent); background: var(--surface);
+  border-radius: 0 8px 8px 0; }
+.manual blockquote p { margin: 6px 0; }
+.manual hr { display: none; }
+.draft-note { border: 1px solid var(--accent-dim); background: rgba(255,140,0,0.06); border-radius: 10px;
+  padding: 16px 20px; margin: 8px 0 28px; }
+.draft-note p { margin: 0 0 8px; color: var(--text); }
+.draft-note p:last-child { margin-bottom: 0; }
+.manual .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent); margin: 0; }
+.manual h1.part { margin: 96px 0 10px; padding-top: 36px; border-top: 2px solid var(--accent-dim); }
+.manual h1.part + p { color: var(--muted); }
+.toc { border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; margin: 8px 0 28px; background: var(--surface); }
+.toc h2 { margin: 0 0 10px; padding: 0; border: none; font-size: 18px; }
+.toc p { margin: 14px 0 4px; color: var(--text); font-family: 'Space Grotesk', sans-serif; font-weight: 600; }
+.toc ul { list-style: none; padding-left: 0; margin: 0; columns: 2; column-gap: 28px; }
+.toc li { margin: 3px 0; font-size: 15px; line-height: 1.45; break-inside: avoid; }
+.toc a { text-decoration: none; }
+.manual h1, .manual h2, .manual h3 { scroll-margin-top: 80px; }
+.manual h1.part-title { margin: 14px 0 14px; }
+.manual .eyebrow a { color: var(--accent); text-decoration: none; }
+.toc.part-toc ul { columns: 1; }
+.pager { display: flex; justify-content: space-between; gap: 16px; margin: 72px 0 0; padding-top: 24px;
+  border-top: 1px solid var(--border); font-family: 'Space Grotesk', sans-serif; font-size: 15px; }
+.pager a { text-decoration: none; }
+.pager .next { text-align: right; margin-left: auto; }
+.pager .home { text-align: center; }
+.about-overlook { margin: 40px 0 0; padding: 16px 20px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface); }
+.about-overlook p { margin: 0; font-size: 15px; }
+@media (max-width: 600px) { .toc ul { columns: 1; } }
+@media (max-width: 600px) { .manual { padding: 24px 16px 60px; } .manual table { font-size: 14px; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+<a class="nav-logo" href="/">BRKBEATS</a>
+<div class="nav-links">
+<a class="nav-link" href="/#products">All Products</a>
+</div>
+<a class="nav-buy" href="overlook.html">Overlook</a>
+</nav>
+
+<main class="manual">
+<p class="eyebrow"><a href="overlook-manual.html">Overlook manual</a> · draft, for Overlook 0.9.5</p>
+<h1 class="part-title" id="part-2">Part 2: Everyday jobs</h1>
+<div class="toc part-toc" role="navigation" aria-label="In this part"><h2>In this part</h2><ul><li><a href="overlook-manual-everyday.html#ch-7">7. A loop sliced onto a pad</a></li><li><a href="overlook-manual-everyday.html#ch-8">8. Your sounds in a pattern: Overlook's project</a></li><li><a href="overlook-manual-everyday.html#ch-9">9. Copying a pattern from one Tonverk project to another</a></li><li><a href="overlook-manual-everyday.html#ch-10">10. An instrument from a folder of samples</a></li><li><a href="overlook-manual-everyday.html#ch-11">11. Changing a kit that's already on the card</a></li><li><a href="overlook-manual-everyday.html#ch-12">12. Looking after the card: what uses what, and missing samples</a></li><li><a href="overlook-manual-everyday.html#ch-13">13. Sending to an MPC</a></li></ul></div><h2 id="ch-7">7. A loop sliced onto a pad</h2>
+<p><strong>What you'll end up with:</strong> a drum loop cut into slices on one pad, with a pattern that plays the slices back as the loop was.</p>
+<p><strong>What you need:</strong> a drum loop: WAV, AIFF, FLAC, MP3 or CAF. A tempo in its name (<em>Break 96 BPM.wav</em>) helps, but Overlook can work it out without one. This chapter uses <em>Brkbeats Break - 96 BPM.wav</em>, two bars at 96 BPM.</p>
+<h3>Steps</h3>
+<ol><li><p>Start a new drum set: <strong>Drum set</strong> in the Start window, or <strong>File › New</strong> (⌘N) with <strong>Drum set</strong> lit in the toolbar.</p>
+<p><strong>You should see:</strong> <strong>Slice</strong> lit under the pads. A new drum set always starts on Slice.</p></li><li><p>In the file browser, open the folder with your loop.</p></li><li><p>With pad <strong>C</strong> selected, click the loop.</p>
+<p><strong>You should see:</strong> the loop's waveform with lines across it, one at each cut, numbered. Pad <strong>C</strong> shows how many slices it holds (<strong>16</strong>). Under the waveform it says how Overlook read the loop: <em>2 bars @ 96 bpm · 16 slices</em>.</p>
+<img alt="The loop cut into sixteen slices on pad C" src="assets/manual/sliced-middle.jpg" width="911" height="918" loading="lazy">
+<p>The status line ends <em>velocity to vol off, so VEL picks the slice at full level</em>, with <strong>Turn it back</strong> beside it: leave it off. <em>Why:</em> each slice is played by its own velocity on the Tonverk, the first slice by the highest. With velocity to vol on, the later slices would also play quieter, so the loop would fade away as it goes.</p></li><li><p>Set <strong>bpm</strong>, at the top, to the loop's tempo: <strong>96</strong> here. The slices play at their own speed, and the tempo decides when each one starts, so at the loop's own tempo you hear it as it was.</p></li><li><p>Press <strong>▶</strong> (or Space).</p>
+<p><strong>You should hear:</strong> the loop, as it was. Press <strong>▶</strong> again to stop.</p></li><li><p>Click anywhere in the waveform to hear the slice under the pointer.</p></li><li><p>Give the kit a name, as in <a href="overlook-manual-basics.html#ch-4">chapter 4</a>, and <strong>File › Save</strong> (⌘S).</p></li></ol>
+<h3>Cutting at the hits instead</h3>
+<p>By default, a loop is cut on a grid of eighth notes (<strong>cut: 1/8</strong>, in the inspector's <strong>Pad</strong> section). To cut it where each drum hit starts instead, set <strong>cut</strong> to <strong>transients</strong>. <strong>sensitivity</strong> decides how quiet a hit can be and still get its own slice; <strong>min gap</strong> keeps a roll or a flam from making dozens.</p>
+<img alt="Cut at its hits: twenty slices" src="assets/manual/hits-middle.jpg" width="911" height="733" loading="lazy">
+<p>To move one cut, drag its line. To add or remove a cut, ⌥-click (Alt-click on Windows) in the waveform.</p>
+<h3>If it doesn't look like that</h3>
+<ul><li><p><strong>The tempo is wrong.</strong> A two-bar loop at 96 also fits three bars at 144. Under the waveform, click <strong>read as … instead</strong> to switch. Or, in the <strong>Pad</strong> section, type how many bars the loop is in <strong>loop is</strong> and click <strong>Set tempo</strong>.</p></li><li><p><strong>The loop gets quieter as it plays.</strong> Velocity to vol is on: you clicked <strong>Turn it back</strong>, or set it on the Send page. Set it to <strong>off</strong> under <strong>Send…</strong> › <strong>How it's written</strong>.</p></li><li><p><strong>It plays too fast or too slow.</strong> The <strong>bpm</strong> at the top isn't the loop's tempo (step 4).</p></li></ul>
+<p><strong>Next:</strong> the slices only play back as the loop on the Tonverk with their pattern, which goes there in a project (<a href="#ch-8">chapter 8</a>). To pull the kicks, snares and hats onto pads of their own, see <a href="overlook-manual-further.html#ch-15">chapter 15</a>.</p>
+<hr>
+<h2 id="ch-8">8. Your sounds in a pattern: Overlook's project</h2>
+<p><strong>What you'll end up with:</strong> a Tonverk project called FIRST BEAT, with your kit from <a href="overlook-manual-basics.html#ch-4">chapter 4</a> on track 1 playing a beat you programmed, loaded on the Tonverk.</p>
+<p><strong>What you need:</strong> the kit from <a href="overlook-manual-basics.html#ch-4">chapter 4</a>, saved.</p>
+<h3>Make the beat</h3>
+<ol><li><p>Open your kit, if it isn't open: <strong>File › Open…</strong>, then <em>First Kit.ovlk</em> in <strong>Documents › Overlook</strong>.</p></li><li><p>Click <strong>Use in project</strong>, at the top right.</p>
+<p><strong>You should see:</strong> the toolbar says where you are: <em>A01, track 1 · First Kit · 120 bpm · in Untitled project</em>. Under the pads is the step grid: sixteen steps for the selected pad.</p>
+<img alt="The pattern open in the project" src="assets/manual/cell-toolbar.jpg" width="957" height="53" loading="lazy"></li><li><p>With pad <strong>C</strong> (the kick) selected, click steps <strong>1</strong>, <strong>9</strong> and <strong>11</strong>.</p>
+<p><strong>You should see:</strong> a trig on each step you clicked. To take one off, Shift-click it.</p>
+<img alt="Three kick trigs" src="assets/manual/cell-grid.jpg" width="911" height="182" loading="lazy"></li><li><p>Click pad <strong>D</strong> (the snare). The sequencer now shows the snare's steps. Click steps <strong>5</strong> and <strong>13</strong>.</p></li><li><p>Click pad <strong>E</strong> (the closed hat) and click steps <strong>1</strong>, <strong>3</strong>, <strong>5</strong>, <strong>7</strong>, <strong>9</strong>, <strong>11</strong> and <strong>13</strong>.</p></li><li><p>Click pad <strong>F</strong> (the open hat) and click step <strong>15</strong>.</p></li><li><p>Press <strong>▶</strong> (or Space) to hear the beat. Press it again to stop.</p></li><li><p>Click <strong>‹ Project</strong>, at the top left (or press Esc, twice if a trig is selected).</p>
+<p><strong>You should see:</strong> the <strong>Project</strong> screen. The eight tracks run down the side and the patterns across: one pattern, <strong>A01</strong>, with <em>First Kit</em> on track 1.</p>
+<img alt="The Project screen" src="assets/manual/project.jpg" width="1600" height="1004" loading="lazy"></li><li><p>Click <strong>Untitled project</strong>, at the top, type a name (<em>First Beat</em>) and press Return.</p></li><li><p>Choose <strong>File › Save</strong> (⌘S) and save the project in <strong>Documents › Overlook</strong>.</p></li></ol>
+<h3>Send it to the Tonverk</h3>
+<ol start="11"><li><p>Put the Tonverk in USB disk mode (<a href="overlook-manual-basics.html#ch-5">chapter 5</a>, steps 1 and 2).</p></li><li><p>Click <strong>Send…</strong>, at the top right.</p></li><li><p>Pick <strong>A new Tonverk project, named</strong>, and type the name it gets on the card: <em>FIRST BEAT</em>.</p>
+<img alt="The project's Send page" src="assets/manual/project-send-page.jpg" width="776" height="481" loading="lazy"></li><li><p>Click <strong>Send</strong>.</p>
+<p><strong>You should see:</strong> <em>Sent: project FIRST BEAT on the card, A01 · 1 kit, 4 samples · Safe to eject</em>.</p></li><li><p>Eject the card, and press <strong>[NO]</strong> on the Tonverk to leave disk mode.</p></li><li><p>On the Tonverk, press <strong>[FUNC] + [PRESET]</strong>, select <strong>PROJECT</strong>, then <strong>LOAD</strong>, select <strong>FIRST BEAT</strong> and press <strong>[YES]</strong>.</p></li><li><p>Press <strong>[PLAY]</strong>.</p></li></ol>
+<h3>Adding more tracks</h3>
+<p>Every saved document is listed on the left of the Project screen, under <strong>Documents</strong>. To add one, click a track's cell under <strong>A01</strong>, then click the document. Its pattern comes with it. Every track plays at the project's tempo (<strong>bpm</strong>, at the top): with your sliced loop from <a href="#ch-7">chapter 7</a> on track 2, set it to the loop's 96 to hear the loop as it was. <strong>Edit pattern</strong>, in the inspector, opens a track's pattern in the sequencer again.</p>
+<p>Each track's pattern belongs to the project. Changing it here never changes your document, and changing the document's sound is heard here the next time you press ▶.</p>
+<h3>If it doesn't look like that</h3>
+<ul><li><p><strong>Send asks about kits <em>already on the card</em>.</strong> You sent the kit in <a href="overlook-manual-basics.html#ch-5">chapter 5</a>. <strong>Use them as they are</strong> is quick and plays the kit on the card. Choose <strong>Replace them</strong> only if you've changed the kit since.</p></li><li><p><strong>A project of that name is already on the card.</strong> Type another name in step 13.</p></li></ul>
+<p><strong>Next:</strong> songs, more patterns and their names are in the inspector on the Project screen. To copy a pattern from one Tonverk project into another, see <a href="#ch-9">chapter 9</a>.</p>
+<hr>
+<h2 id="ch-9">9. Copying a pattern from one Tonverk project to another</h2>
+<p><strong>What you'll end up with:</strong> a pattern from one project on the card copied into another, with every sound it needs, ready to play. The Tonverk can only copy a pattern inside the project that's loaded.</p>
+<p><strong>What you need:</strong> two projects on the card, and the Tonverk in USB disk mode. Both have to be saved by Tonverk OS 1.4 or 1.5, and a copy goes from a 1.4 project into a 1.5 one, not back: load an older project on the Tonverk and save it once.</p>
+<h3>Steps</h3>
+<ol><li><p>Choose <strong>View › Tonverk Card</strong> (⌘5) and click the <strong>Projects</strong> tab.</p></li><li><p>In the list on the left, click the project to copy from.</p>
+<p><strong>You should see:</strong> its 128 pattern slots, <strong>A01</strong> to <strong>H16</strong>, under <strong>Copy from</strong>. The ones that hold a pattern are lit.</p></li><li><p>Click the pattern to copy.</p>
+<p><strong>You should see:</strong> the pattern in the inspector: its length, its tempo and its sixteen tracks. <strong>▶ Preview</strong> plays it.</p>
+<img alt="The pattern in the inspector" src="assets/manual/copy-inspector.jpg" width="362" height="575" loading="lazy"></li><li><p>Under <strong>Into</strong>, pick the project to copy it into.</p></li><li><p>Click an empty slot in <strong>Into</strong>.</p>
+<p><strong>You should see:</strong> what will happen, under the grids, before anything is written: which pattern goes where, which kits and samples come along, and that the target project is backed up first.</p>
+<img alt="The copy, planned" src="assets/manual/copy-plan-bar.jpg" width="911" height="151" loading="lazy"></li><li><p>Click <strong>Copy pattern</strong>, then <strong>Copy</strong> in the question.</p>
+<p><strong>You should see:</strong> <em>Pattern A01 copied into LIVE SET pattern A01. Safe to eject.</em>, and the name of the backup.</p></li><li><p>Eject the card, leave disk mode, and load the project on the Tonverk.</p></li></ol>
+<p>The copy is the whole pattern: every track's trigs and locks, its kits and its machines. The project's mutes and its songs aren't copied.</p>
+<h3>If it doesn't look like that</h3>
+<ul><li><p><strong>Copy pattern stays greyed out.</strong> The line under the grids says why. Most often the slot in <strong>Into</strong> isn't empty: Overlook only copies into an empty slot, so nothing is ever written over.</p></li><li><p><strong>It says the slot is the pattern the project had open.</strong> That's the pattern the project was on when it was last saved on the Tonverk, often A01 in a new project. Pick another empty slot.</p></li><li><p><strong>It says copying needs the card.</strong> The Tonverk isn't in disk mode, so Overlook shows the projects as it last saw them.</p></li><li><p><strong>The status says the project is loaded on the Tonverk.</strong> Load it again on the Tonverk before you save anything there, or the Tonverk saves its own copy back and the copied pattern is lost.</p></li></ul>
+<p><strong>Next:</strong> looking after the card (<a href="#ch-12">chapter 12</a>).</p>
+<hr>
+<h2 id="ch-10">10. An instrument from a folder of samples</h2>
+<p><strong>What you'll end up with:</strong> an instrument for the Tonverk's Multi Player, every sample on its own key.</p>
+<p><strong>What you need:</strong> a folder of one instrument's samples, each named with its note: <em>Keys C1.wav</em>, <em>Keys E1.wav</em>, <em>Piano G#2.aif</em>. Overlook works out whether your names count middle C as C3 or C4.</p>
+<h3>Steps</h3>
+<ol><li><p>Start a new instrument: <strong>Instrument</strong> in the Start window, or <strong>Instrument</strong> in the toolbar.</p></li><li><p>Choose <strong>File › Map Folder…</strong>.</p></li><li><p>Pick your folder, and click <strong>Open</strong>.</p></li><li><p>Overlook asks whether to map the files: how many, into how many zones, from which note to which. Click <strong>Map them</strong>.</p>
+<p><strong>You should see:</strong> the keyboard, with a thin bar under each key that has a sample. The status line says how many zones, and whether any sample needed tuning: Overlook measures every sample's pitch, and retunes one that is a little off.</p>
+<img alt="The instrument's keyboard" src="assets/manual/instrument-keys.jpg" width="911" height="319" loading="lazy"></li><li><p>Click keys to hear it. A key between two samples plays the nearer one, transposed, as the Tonverk will.</p></li><li><p>Name it, save it, and send it to the card as in <a href="overlook-manual-basics.html#ch-5">chapter 5</a>: it goes into <strong>User › Multi-sampled Instruments</strong>.</p></li><li><p>On the Tonverk, load it on a track as in <a href="overlook-manual-basics.html#ch-5">chapter 5</a>, but pick <strong>MULTI PLAYER</strong> instead of SUBTRACKS.</p></li></ol>
+<h3>If it doesn't look like that</h3>
+<ul><li><p><strong>Overlook asks whether to put them one per key.</strong> The names don't say which note each one is. Click <strong>One per key</strong> to put each file on its own key, in the order they were recorded, or rename them first.</p></li><li><p><strong>The status line says the set was moved an octave.</strong> Your names count middle C the other way. Overlook measured where the samples really sound and put them there.</p></li></ul>
+<p><strong>Next:</strong> recording a hardware synth into an instrument (<a href="overlook-manual-further.html#ch-18">chapter 18</a>), or other samplers' instruments (<a href="overlook-manual-further.html#ch-20">chapter 20</a>).</p>
+<hr>
+<h2 id="ch-11">11. Changing a kit that's already on the card</h2>
+<p><strong>What you'll end up with:</strong> a kit on the card changed (a sound added, swapped or quieter), and every project that uses it playing the change.</p>
+<p><strong>What you need:</strong> the kit's document, or the kit on the card. The Tonverk in USB disk mode.</p>
+<h3>Steps</h3>
+<ol><li><p>Open the kit's document: <strong>File › Open…</strong> and pick it in <strong>Documents › Overlook</strong>.</p>
+<p>No document? Open the kit itself from the card: <strong>File › Open…</strong>, then <strong>Tonverk › User › Drum Sets</strong>, the kit's folder, and its <code>.eldrum</code> file. When you send it, Overlook keeps it as a document.</p></li><li><p>Make your change. Here, a low tom on pad <strong>G</strong>: select pad <strong>G</strong>, click <strong>Build</strong>, then click the tom.</p></li><li><p>Click <strong>Send…</strong>, pick <strong>The Tonverk's card: the kit, ready to load</strong>, and click <strong>Send</strong>.</p></li><li><p>Overlook asks first: the kit is already on the card, and it names every project that uses it. Click <strong>Replace</strong>.</p>
+<p><strong>You should see:</strong> the kit is on the card, and <strong>Safe to eject</strong>.</p></li><li><p>Eject the card and leave disk mode.</p></li><li><p>If a project that uses the kit is loaded on the Tonverk, load it again before you save anything there: <strong>[FUNC] + [PRESET]</strong>, <strong>PROJECT</strong>, select it, then <strong>[RIGHT]</strong> and <strong>RELOAD</strong>. Until then, the Tonverk plays the kit it already had in its memory.</p></li></ol>
+<p>To keep the old kit as well, rename your document before you send it (<a href="overlook-manual-basics.html#ch-4">chapter 4</a>, step 9). It goes onto the card as a new kit beside the old one, and no project changes.</p>
+<p><strong>Next:</strong> looking after the card (<a href="#ch-12">chapter 12</a>).</p>
+<hr>
+<h2 id="ch-12">12. Looking after the card: what uses what, and missing samples</h2>
+<p>The Tonverk warns that moving or deleting a sample breaks every project that uses it, but it can't show which projects those are. Overlook can.</p>
+<p><strong>What you need:</strong> the Tonverk in USB disk mode. Then <strong>View › Tonverk Card</strong> (⌘5) and the <strong>Files</strong> tab.</p>
+<h3>Finding what no project uses</h3>
+<ol><li><p>Set <strong>show</strong>, at the top, to <strong>in no project</strong>.</p>
+<p><strong>You should see:</strong> only the drum sets, instruments, samples and wavetables that no project on the card uses.</p>
+<img alt="A drum set in no project" src="assets/manual/files-unused.jpg" width="1600" height="1004" loading="lazy"></li><li><p>Click a row: the inspector says what it is and where.</p></li></ol>
+<p><em>In no project</em> doesn't mean junk. An instrument you load on the Tonverk now and then is in no project, too.</p>
+<h3>Clearing out a project and what only it uses</h3>
+<ol><li><p>Set <strong>show</strong> to <strong>everything</strong>.</p></li><li><p>Tick the project, in the <strong>Projects</strong> table.</p>
+<p><strong>You should see:</strong> anything that <strong>only</strong> the ticked projects use, marked in the other tables.</p></li><li><p>Tick those too, then click <strong>Move … to Trash…</strong> (it counts what's ticked) and confirm.</p></li></ol>
+<p>They stay on the card until you empty the Trash, so nothing is gone at once. Emptying the Trash frees the space. If another project still uses something you ticked, Overlook names it and asks before moving it. <em>(On Windows, Move to Trash isn't available yet: the card has no Recycle Bin there.)</em></p>
+<h3>A project missing samples</h3>
+<ol><li><p>Set <strong>show</strong> to <strong>missing files</strong>.</p>
+<p><strong>You should see:</strong> each project that names samples that aren't on the card, with how many in amber.</p></li><li><p>Click the project: the inspector lists every missing file, with the place on the card the project looks for it.</p>
+<img alt="A project missing three files" src="assets/manual/missing-inspector.jpg" width="362" height="672" loading="lazy"></li><li><p>Put each file back exactly there, under the same name. If you moved or renamed a folder, move it back or rename it back. Or click <strong>Find missing files…</strong>, in the inspector: it finds them on the card by name and points the project at them. Or, if you have a backup with samples (<a href="overlook-manual-basics.html#ch-6">chapter 6</a>), <strong>Restore backup…</strong> puts its files back where they were, so the project finds them. The project itself goes in again beside the original, under the next free name (<em>SECOND BREAK 2</em>): keep whichever you like.</p></li></ol>
+<p><strong>Next:</strong> keep a project's samples in its own folder with <strong>Collect samples…</strong>, in the inspector beside <strong>Back up with samples…</strong>.</p>
+<hr>
+<h2 id="ch-13">13. Sending to an MPC</h2>
+<p><strong>What you'll end up with:</strong> an MPC project of your drum set and its pattern, ready to load on the MPC. Each pad comes in as its own track, and each slice as its own pad.</p>
+<p><strong>What you need:</strong> a document with a pattern (your sliced loop from <a href="#ch-7">chapter 7</a>), and a way to get it to the MPC: a USB stick or SD card for the MPC, or the MPC plugged into this computer by USB in <strong>Controller mode</strong>.</p>
+<h3>Steps</h3>
+<ol><li><p>Open the document.</p></li><li><p>Click <strong>Send…</strong> and pick <strong>An MPC project: the kit and its pattern</strong>.</p>
+<p><strong>You should see:</strong> under <strong>What's been checked</strong>, where it will go: <em>You pick the folder next</em>. With the MPC in Controller mode, it says it goes straight onto the MPC's SD card instead.</p>
+<img alt="Sending to an MPC" src="assets/manual/mpc-send-page.jpg" width="1042" height="424" loading="lazy"></li><li><p>Click <strong>Send</strong>, pick the USB stick, the SD card or a folder, and click <strong>Open</strong>.</p>
+<p><strong>You should see:</strong> <em>Wrote First Break.xpj</em>, with how many pads and notes, and its tempo.</p></li><li><p>On the MPC, open the folder in the <strong>Browser</strong> and load the project.</p>
+<p>With the MPC in Controller mode, the project goes into a folder called <strong>Overlook</strong> on its SD card. Eject the card on the computer, press <strong>STANDALONE</strong> on the MPC, and load it from the card.</p></li></ol>
+<p>A whole Overlook project goes the same way: <strong>Send…</strong> on the Project screen, then <strong>An MPC project</strong>. Every pattern becomes a sequence, and every song an MPC song.</p>
+<p><strong>Next:</strong> <a href="overlook-manual-further.html">Part 3</a>, when you want it.</p>
+<hr>
+
+<div class="pager"><a class="prev" href="overlook-manual-basics.html">← Part 1: The basics</a><a class="home" href="overlook-manual.html">Contents</a><a class="next" href="overlook-manual-further.html">Part 3: Going further →</a></div>
+<div class="about-overlook"><p><strong>Overlook</strong> is a Mac and Windows app for the Elektron Tonverk,
+the Akai MPC, the original Digitakt and the Analog Four. Runs on the computer you already have: any Mac from 2015 on
+(macOS 11 Big Sur or later, Intel or Apple silicon), and Windows 10 or 11.
+<a href="overlook.html">What it does, and the price</a></p></div>
+</main>
+
+<div class="divider"></div>
+
+<p class="disclaimer">Overlook is an independent app and isn't affiliated with or endorsed by Elektron or Akai Professional.</p>
+
+<!-- FOOTER -->
+<footer>
+<div class="footer-logo">BRKBEATS</div>
+<p>Built by an independent developer in Austin, Texas.</p>
+<p style="margin-top:8px;">
+<a href="mailto:support@brkbeats.dev">support@brkbeats.dev</a>
+</p>
+<p style="margin-top: 14px; font-size: 13px; word-spacing: 6px;">
+<a href="/refund.html">Refund Policy</a> |
+<a href="/privacy.html">Privacy Policy</a> |
+<a href="/terms.html">Terms of Service</a>
+</p>
+<p style="margin-top:20px; font-size:12px;">© 2026 Brkbeats. All rights reserved.</p>
+</footer>
+
+  <!-- Cloudflare Web Analytics: cookieless page counts, no personal data -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6b745f9adb434fdb9da7a3e9d561f4b3"}'></script>
+</body>
+</html>
